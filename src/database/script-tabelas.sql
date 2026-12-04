@@ -25,14 +25,14 @@ create table preferencias (
     notificacaoSlack boolean not null default false,
     dataRegistro datetime not null default CURRENT_TIMESTAMP,
     dataAtualizacao datetime not null default CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP
-);
+    );
     
 create table cargos (
 	idcargos int primary key auto_increment,
     titulo varchar(45),
     descricao varchar(100)
 );      
-
+    
 CREATE TABLE usuario (
     idUsuario INT UNIQUE AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -58,7 +58,7 @@ create table recomendacoes (
     fkusuario int,
     
     constraint fkusuarioconst foreign key (fkusuario) references usuario(idUsuario)
-);
+    );
 
 create table plano (
 	idPlano int primary key auto_increment,
@@ -101,28 +101,29 @@ create table dados_tratados (
 	iddadostratados int primary key auto_increment,
     linhaOrigem int,
     titulo varchar(45),
-    disponiveisGlobalmente tinyint,
-    dataLancamento datetime,
-    horasAssistidas varchar(45),
-    generos varchar(45),
+    disponivelGlobalmente tinyint,
+    dataLancamento date,
+    horasAssistidas int,
+    avaliacoes int,
     nota int,
+    generos varchar(45),
     palavraChave text,
     descricao text,
-    dataRegistro datetime
+    dataRegistro datetime default CURRENT_TIMESTAMP
 );
-    
+
 create table historico_log (
 	idHistorico_log int primary key auto_increment,
-    nivel_log varchar(45),
-    mensagem text,
-    origem varchar(100),
-    data_hora datetime
-);
+    nivel varchar(10),
+    mensagem VARCHAR(255),
+    origem varchar(45),
+    dataRegistro datetime
+    );
     
 create table administrador (
     idAdministrador int primary key auto_increment,
     senha varchar(30)
-);
+    );
 
 -- INSERTS
 
@@ -185,3 +186,5 @@ select * from usuario;
 select * from empresa;
 select * from endereco;
 select * from preferencias;
+select * from historico_log;
+select * from dados_tratados;
