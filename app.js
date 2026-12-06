@@ -26,6 +26,7 @@ var transacaoRouter = require("./src/routes/transacao");
 var administradorRouter = require("./src/routes/administrador");
 var empresaAdminRouter = require("./src/routes/empresaAdmin");
 var cargoAdminRouter = require("./src/routes/cargoAdmin");
+var dashboardRouter = require("./src/routes/dashboard");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -45,6 +46,7 @@ app.use("/log", logRouter);
 app.use("/recomendacao", recomendacaoRouter);
 app.use("/assinatura", assinaturaRouter);
 app.use("/transacao", transacaoRouter);
+app.use("/dashboard", dashboardRouter);
 
 app.listen(PORTA_APP, function () {
   console.log(`

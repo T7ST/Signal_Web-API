@@ -124,7 +124,7 @@
     <div class="page-head">
       <div>
         <h1 class="page-title">Visão Geral</h1>
-        <p class="page-sub" id="periodo">Audiência dos últimos 6 meses • Dados de exemplo</p>
+        <p class="page-sub" id="periodo">Carregando dados do catálogo...</p>
       </div>
 
       <!-- Botão de personalização -->
@@ -150,30 +150,28 @@
 
     <!-- ===== GRÁFICOS (agora logo abaixo do botão Personalizar) ===== -->
     <div class="charts">
-      <!-- Dashboard 1: tempo de filme mais assistido -->
       <section class="card">
         <div class="card__head">
           <div>
-            <h2 class="card__title">Tempo de Filme Mais Assistido</h2>
-            <p class="card__sub">Duração média dos filmes concluídos</p>
+            <h2 class="card__title">Horas Assistidas por Título</h2>
+            <p class="card__sub">Títulos com maior total de horas registradas</p>
           </div>
           <div class="icon-box"><span class="material-symbols-outlined">schedule</span></div>
         </div>
         <div class="kpi">
           <span class="kpi__value" id="tempo-valor">—</span>
-          <span class="kpi__unit">min em média (6 meses)</span>
+          <span class="kpi__unit">horas registradas</span>
           <span class="delta" id="tempo-delta"></span>
         </div>
         <svg class="chart" id="chart-time" viewBox="0 0 320 170" role="img"
-          aria-label="Evolução da duração média assistida"></svg>
+          aria-label="Horas assistidas por título"></svg>
       </section>
 
-      <!-- Dashboard 2: gênero mais assistido -->
       <section class="card">
         <div class="card__head">
           <div>
-            <h2 class="card__title">Gênero Mais Assistido</h2>
-            <p class="card__sub">Participação nas visualizações (%)</p>
+            <h2 class="card__title">Horas Assistidas por Gênero</h2>
+            <p class="card__sub">Participação nas horas assistidas</p>
           </div>
           <div class="icon-box"><span class="material-symbols-outlined">theaters</span></div>
         </div>
@@ -182,27 +180,27 @@
           <span class="delta" id="genero-pct"></span>
         </div>
         <svg class="chart" id="chart-genre" viewBox="0 0 320 170" role="img"
-          aria-label="Evolução da participação por gênero"></svg>
+          aria-label="Horas assistidas por gênero"></svg>
         <div class="legend label-sm" id="legend-genre"></div>
       </section>
     </div>
 
     <section class="kpis" aria-label="Indicadores principais">
       <div class="kpi-card kpis__wide">
-        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">schedule</span>Duração
-          média</span>
+        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">movie</span>Títulos
+          catalogados</span>
         <span class="kpi-card__value" id="kpi-duracao">—</span>
-        <span class="kpi-card__note" id="kpi-duracao-nota"></span>
+        <span class="kpi-card__note" id="kpi-duracao-nota">Títulos distintos</span>
       </div>
       <div class="kpi-card kpi-card--accent">
-        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">local_fire_department</span>Em
-          alta</span>
+        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">local_fire_department</span>Mais
+          assistido</span>
         <span class="kpi-card__value" id="kpi-alta">—</span>
         <span class="kpi-card__note" id="kpi-alta-nota"></span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">trending_up</span>Maior
-          crescimento</span>
+        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">star</span>Melhor
+          avaliação</span>
         <span class="kpi-card__value" id="kpi-cresceu">—</span>
         <span class="kpi-card__note" id="kpi-cresceu-nota"></span>
       </div>
@@ -212,8 +210,8 @@
       <section class="card rank rank--best">
         <div class="rank__head">
           <div>
-            <h2 class="card__title">3 Melhores para Investir</h2>
-            <p class="card__sub">Pontuação por participação e crescimento</p>
+            <h2 class="card__title">3 Mais Assistidos</h2>
+            <p class="card__sub">Maior total de horas por título</p>
           </div>
           <div class="icon-box"><span class="material-symbols-outlined">thumb_up</span></div>
         </div>
@@ -223,8 +221,8 @@
       <section class="card rank rank--worst">
         <div class="rank__head">
           <div>
-            <h2 class="card__title">3 Menos Indicados</h2>
-            <p class="card__sub">Baixa participação e crescimento fraco</p>
+            <h2 class="card__title">3 Menos Assistidos</h2>
+            <p class="card__sub">Menor total de horas por título</p>
           </div>
           <div class="icon-box"><span class="material-symbols-outlined">thumb_down</span></div>
         </div>
@@ -233,31 +231,29 @@
     </div>
 
     <section class="card reco">
-      <span class="reco__tag label-sm"><i></i>Recomendação de Investimento</span>
-      <h2 class="reco__title">Invista em <b id="reco-genero">—</b> de <b id="reco-faixa">—</b></h2>
+      <span class="reco__tag label-sm"><i></i>Destaque de avaliação</span>
+      <h2 class="reco__title">Título mais bem avaliado: <b id="reco-genero">—</b></h2>
 
       <div class="reco__grid">
         <div class="reco__box">
-          <span class="label-sm">Gênero</span>
+          <span class="label-sm">Nota média</span>
           <strong id="reco-gen-nome">—</strong>
           <small id="reco-gen-nota"></small>
         </div>
         <div class="reco__box">
-          <span class="label-sm">Duração ideal</span>
+          <span class="label-sm">Avaliações</span>
           <strong id="reco-dur">—</strong>
           <small id="reco-dur-nota"></small>
         </div>
       </div>
 
       <p class="reco__text">
-        A participação de Ficção Científica cresce mês a mês e já lidera a audiência, enquanto o público
-        conclui cada vez mais filmes de duração média-longa. A combinação aponta a melhor aposta de
-        aquisição e curadoria para o próximo trimestre.
+        O destaque é ordenado pela maior nota média registrada; em caso de empate, prioriza o maior número de avaliações.
       </p>
 
       <div class="meter">
-        <div class="meter__row label-sm"><span>Confiança da recomendação</span><span>87%</span></div>
-        <div class="meter__bar"><span></span></div>
+        <div class="meter__row label-sm"><span>Participação nas avaliações</span><span id="reco-confianca">—</span></div>
+        <div class="meter__bar"><span id="reco-meter"></span></div>
       </div>
     </section>
   </main>
@@ -274,218 +270,286 @@
 
   <script>
     const $ = (id) => document.getElementById(id);
-
-
-    const MESES_BASE = ["Abr", "Mai", "Jun", "Jul", "Ago", "Set"];
-
-    const baseGeneros = [
-      { nome: "Ficção Científica", dados: [21, 24, 27, 30, 32, 34] },
-      { nome: "Ação", dados: [30, 29, 29, 28, 27, 27] },
-      { nome: "Drama", dados: [24, 23, 22, 22, 21, 20] },
-      { nome: "Comédia", dados: [9, 8, 8, 7, 7, 6] },
-      { nome: "Terror", dados: [6, 6, 5, 5, 5, 5] },
-      { nome: "Romance", dados: [5, 5, 5, 4, 4, 4] },
-      { nome: "Documentário", dados: [3, 3, 2, 2, 2, 2] },
-      { nome: "Animação", dados: [2, 2, 2, 2, 2, 2] },
-    ];
-    const baseDuracao = [98, 101, 105, 109, 114, 118];
-
-
-    const meses = MESES_BASE.slice(-6);
-    const todos = baseGeneros.map((g) => ({ ...g, dados: g.dados.slice(-6) }));
-    const duracao = baseDuracao.slice(-6);
-
-    $("periodo").textContent =
-      `Audiência de ${meses[0]} a ${meses[meses.length - 1]} • Últimos 6 meses • Dados de exemplo`;
-
-
-    const soma = (a) => a.reduce((s, v) => s + v, 0);
-
-    const stats = todos.map((g) => {
-      const ini = g.dados[0];
-      const fim = g.dados[g.dados.length - 1];
-      return {
-        nome: g.nome,
-        atual: fim,
-        pp: fim - ini,
-        cresc: ini > 0 ? ((fim - ini) / ini) * 100 : 0,
-      };
-    });
-
-    const maxAtual = Math.max(...stats.map((s) => s.atual));
-    const minC = Math.min(...stats.map((s) => s.cresc));
-    const maxC = Math.max(...stats.map((s) => s.cresc));
-    const norm = (v, a, b) => (b === a ? 0 : (v - a) / (b - a));
-    stats.forEach((s) => {
-      s.score = Math.round(100 * (0.5 * (s.atual / maxAtual) + 0.5 * norm(s.cresc, minC, maxC)));
-    });
-
-    const porScore = [...stats].sort((a, b) => b.score - a.score);
-    const melhores = porScore.slice(0, 3);
-    const piores = porScore.slice(-3).reverse();
-
-    const emAlta = [...stats].sort((a, b) => b.atual - a.atual)[0];
-    const maisCresceu = [...stats].sort((a, b) => b.cresc - a.cresc)[0];
-    const duracaoMedia = soma(duracao) / duracao.length;
-    const ultimaDuracao = duracao[duracao.length - 1];
-
-    const sinal = (v) => (v > 0 ? "+" : "");
-    const fmt = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
-
-
-    $("kpi-duracao").innerHTML = `${fmt(duracaoMedia)}<small>min</small>`;
-    $("kpi-duracao-nota").textContent =
-      `Média de ${meses[0]} a ${meses[meses.length - 1]} • último mês: ${ultimaDuracao} min`;
-
-    $("kpi-alta").textContent = emAlta.nome;
-    $("kpi-alta-nota").textContent = `${emAlta.atual}% das visualizações em ${meses[meses.length - 1]}`;
-
-    $("kpi-cresceu").textContent = `${sinal(maisCresceu.cresc)}${fmt(maisCresceu.cresc)}%`;
-    $("kpi-cresceu-nota").textContent =
-      `${maisCresceu.nome} • ${sinal(maisCresceu.pp)}${maisCresceu.pp} p.p. em 6 meses`;
-
-
-    function rankHTML(lista, classeVar) {
-      return lista
-        .map(
-          (s, i) => `
-        <li class="rank__item">
-          <span class="rank__pos">${i + 1}</span>
-          <span class="rank__name">${s.nome}</span>
-          <span class="rank__meta">${s.score} pts
-            <small class="${classeVar}">${sinal(s.cresc)}${fmt(s.cresc)}% • ${s.atual}% share</small>
-          </span>
-          <span class="rank__bar"><span style="width:${s.score}%"></span></span>
-        </li>`
-        )
-        .join("");
-    }
-    $("rank-melhores").innerHTML = rankHTML(melhores, "up");
-    $("rank-piores").innerHTML = rankHTML(piores, "down");
-
-    const dTempo = ultimaDuracao - duracao[0];
-    $("tempo-valor").textContent = fmt(duracaoMedia);
-    $("tempo-delta").innerHTML =
-      `<span class="material-symbols-outlined">${dTempo >= 0 ? "trending_up" : "trending_down"}</span>${sinal(dTempo)}${dTempo} min`;
-
-    $("genero-nome").textContent = emAlta.nome;
-    $("genero-pct").innerHTML =
-      `<span class="material-symbols-outlined">trending_up</span>${emAlta.atual}%`;
-
-    const melhor = melhores[0];
-    const faixaIni = Math.floor(ultimaDuracao / 10) * 10;
-    $("reco-genero").textContent = melhor.nome;
-    $("reco-faixa").textContent = `${faixaIni}–${faixaIni + 10} min`;
-    $("reco-gen-nome").textContent = melhor.nome;
-    $("reco-gen-nota").textContent = `${sinal(melhor.pp)}${melhor.pp} p.p. em 6 meses`;
-    $("reco-dur").textContent = `${ultimaDuracao} min`;
-    $("reco-dur-nota").textContent = `tendência atual • média 6 meses: ${fmt(duracaoMedia)} min`;
-
-
-    const tempo = [{ nome: "Duração média (min)", cor: "#ff2e4d", area: true, dados: duracao }];
     const PALETA = ["#ff2e4d", "#f5c66b", "#b9c8de", "#7bd3a8", "#a78bfa", "#5eb5ff"];
-
-
-    const generos = [...todos]
-      .sort((a, b) => b.dados[b.dados.length - 1] - a.dados[a.dados.length - 1])
-      .slice(0, 6)
-      .map((g, i) => ({ ...g, cor: PALETA[i] }));
-
+    let dadosDashboard = null;
     let tipoGrafico = "linhas";
-    try {
-      const salvo = localStorage.getItem("dashTipoGrafico");
-      if (salvo === "linhas" || salvo === "barras") tipoGrafico = salvo;
-    } catch (e) { }
 
-    function desenhar(id, series, min, max, sufixo, tipo, media) {
-      const svg = $(id);
-      const W = Math.max(280, Math.round(svg.getBoundingClientRect().width));
-      const H = W > 600 ? 260 : 170;
-      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-
-      const L = 34, R = W - 10, T = 14, B = H - 25;
-      const y = (v) => B - ((v - min) / (max - min)) * (B - T);
-      const largGrupo = (R - L) / meses.length;
-      const xLinha = (i) => L + (i * (R - L)) / (meses.length - 1);
-      const xCentro = (i) => L + largGrupo * (i + 0.5);
-      const x = tipo === "barras" ? xCentro : xLinha;
-      let html = "";
-
-
-      for (let g = 0; g <= 3; g++) {
-        const v = min + ((max - min) * g) / 3, yy = y(v);
-        html += `<line class="grid" x1="${L}" x2="${R}" y1="${yy}" y2="${yy}"/>`;
-        html += `<text x="0" y="${yy + 3}">${Math.round(v)}${sufixo}</text>`;
+    function formatarNumero(valor, casas = 0) {
+      if (valor === null || valor === undefined || !Number.isFinite(Number(valor))) {
+        return "—";
       }
-      meses.forEach((m, i) => (html += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${m}</text>`));
+
+      return Number(valor).toLocaleString("pt-BR", {
+        maximumFractionDigits: casas,
+      });
+    }
+
+    function escaparMarkup(valor) {
+      return String(valor)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderizarRanking(id, titulos, maxHoras, classe) {
+      const lista = $(id);
+      lista.replaceChildren();
+
+      if (!titulos.length) {
+        const item = document.createElement("li");
+        item.className = "rank__item";
+        item.textContent = "Sem dados disponíveis";
+        lista.appendChild(item);
+        return;
+      }
+
+      titulos.slice(0, 3).forEach((titulo, indice) => {
+        const item = document.createElement("li");
+        item.className = "rank__item";
+
+        const posicao = document.createElement("span");
+        posicao.className = "rank__pos";
+        posicao.textContent = String(indice + 1);
+
+        const nome = document.createElement("span");
+        nome.className = "rank__name";
+        nome.textContent = titulo.titulo;
+        nome.title = titulo.titulo;
+
+        const meta = document.createElement("span");
+        meta.className = "rank__meta";
+        meta.textContent = `${formatarNumero(titulo.horasAssistidas)} h`;
+
+        const detalhe = document.createElement("small");
+        detalhe.className = classe;
+        detalhe.textContent = `${formatarNumero(titulo.avaliacoes)} avaliações • nota ${formatarNumero(titulo.nota, 2)}`;
+        meta.appendChild(detalhe);
+
+        const barra = document.createElement("span");
+        barra.className = "rank__bar";
+        const preenchimento = document.createElement("span");
+        const largura = maxHoras > 0 ? (titulo.horasAssistidas / maxHoras) * 100 : 0;
+        preenchimento.style.width = `${Math.max(0, Math.min(largura, 100))}%`;
+        barra.appendChild(preenchimento);
+
+        item.append(posicao, nome, meta, barra);
+        lista.appendChild(item);
+      });
+    }
+
+    function renderizarLegenda(generos) {
+      const legenda = $("legend-genre");
+      legenda.replaceChildren();
+
+      generos.forEach((genero, indice) => {
+        const item = document.createElement("span");
+        const amostra = document.createElement("i");
+        amostra.style.background = PALETA[indice % PALETA.length];
+        item.append(amostra, document.createTextNode(genero.nome));
+        legenda.appendChild(item);
+      });
+    }
+
+    function desenharGrafico(id, rotulos, valores, cores, tipo, sufixo, preencherArea = false) {
+      const svg = $(id);
+      const largura = Math.max(280, Math.round(svg.getBoundingClientRect().width));
+      const altura = largura > 600 ? 260 : 170;
+      svg.setAttribute("viewBox", `0 0 ${largura} ${altura}`);
+
+      if (!rotulos.length) {
+        svg.innerHTML = `<text x="${largura / 2}" y="${altura / 2}" text-anchor="middle">Sem dados disponíveis</text>`;
+        return;
+      }
+
+      const esquerda = 42;
+      const direita = largura - 12;
+      const topo = 14;
+      const base = altura - 30;
+      const maiorValor = Math.max(...valores, 0);
+      const maximo = maiorValor > 0 ? maiorValor : 1;
+      const y = (valor) => base - (valor / maximo) * (base - topo);
+      const passo = (direita - esquerda) / Math.max(rotulos.length - 1, 1);
+      const xLinha = (indice) => rotulos.length === 1
+        ? (esquerda + direita) / 2
+        : esquerda + indice * passo;
+      const grupo = (direita - esquerda) / rotulos.length;
+      let markup = "";
+
+      for (let indice = 0; indice <= 3; indice += 1) {
+        const valor = (maximo * indice) / 3;
+        const posicaoY = y(valor);
+        markup += `<line class="grid" x1="${esquerda}" x2="${direita}" y1="${posicaoY}" y2="${posicaoY}"/>`;
+        markup += `<text x="0" y="${posicaoY + 3}">${formatarNumero(valor)}${sufixo}</text>`;
+      }
+
+      rotulos.forEach((rotulo, indice) => {
+        const maxCaracteres = Math.max(4, Math.floor(grupo / 6));
+        const texto = rotulo.length > maxCaracteres
+          ? `${rotulo.slice(0, maxCaracteres - 3)}...`
+          : rotulo;
+        const x = tipo === "barras" ? esquerda + grupo * (indice + 0.5) : xLinha(indice);
+        markup += `<text x="${x}" y="${altura - 6}" text-anchor="middle"><title>${escaparMarkup(rotulo)}</title>${escaparMarkup(texto)}</text>`;
+      });
 
       if (tipo === "barras") {
-        const miolo = largGrupo * 0.78;
-        const largBarra = Math.min(miolo / series.length, 40);
-        const unico = series.length === 1;
-
-        series.forEach((s, k) => {
-          s.dados.forEach((v, i) => {
-            const bx = xCentro(i) - (largBarra * series.length) / 2 + k * largBarra;
-            const by = y(v);
-            const ultimo = i === s.dados.length - 1;
-            const opac = unico && !ultimo ? 0.55 : 1;
-            html += `<rect x="${bx + 1}" y="${by}" width="${Math.max(largBarra - 2, 1)}" height="${Math.max(B - by, 0)}" rx="2" fill="${s.cor}" opacity="${opac}"><title>${s.nome} (${meses[i]}): ${v}${sufixo}</title></rect>`;
-            if (unico) {
-              html += `<text x="${xCentro(i)}" y="${by - 4}" text-anchor="middle">${v}${sufixo}</text>`;
-            }
-          });
+        const larguraBarra = Math.min(grupo * 0.66, 42);
+        valores.forEach((valor, indice) => {
+          const x = esquerda + grupo * (indice + 0.5) - larguraBarra / 2;
+          const topoBarra = y(valor);
+          const cor = cores[indice % cores.length];
+          markup += `<rect x="${x}" y="${topoBarra}" width="${larguraBarra}" height="${Math.max(base - topoBarra, 0)}" rx="2" fill="${cor}"><title>${escaparMarkup(rotulos[indice])}: ${formatarNumero(valor)}${sufixo}</title></rect>`;
         });
       } else {
-        series.forEach((s) => {
-          const pts = s.dados.map((v, i) => `${xLinha(i)},${y(v)}`);
-          if (s.area) {
-            html += `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.cor}" stop-opacity=".35"/><stop offset="1" stop-color="${s.cor}" stop-opacity="0"/></linearGradient></defs>`;
-            html += `<polygon points="${xLinha(0)},${B} ${pts.join(" ")} ${xLinha(s.dados.length - 1)},${B}" fill="url(#g${id})"/>`;
-          }
-          html += `<polyline class="line" stroke="${s.cor}" points="${pts.join(" ")}"/>`;
-          s.dados.forEach((v, i) => {
-            html += `<circle cx="${xLinha(i)}" cy="${y(v)}" r="${i === s.dados.length - 1 ? 4 : 2.5}" fill="${s.cor}"><title>${s.nome}: ${v}${sufixo}</title></circle>`;
-          });
+        const pontos = valores.map((valor, indice) => `${xLinha(indice)},${y(valor)}`);
+        if (preencherArea && valores.length > 1) {
+          markup += `<defs><linearGradient id="gradiente-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PALETA[0]}" stop-opacity=".35"/><stop offset="1" stop-color="${PALETA[0]}" stop-opacity="0"/></linearGradient></defs>`;
+          markup += `<polygon points="${xLinha(0)},${base} ${pontos.join(" ")} ${xLinha(valores.length - 1)},${base}" fill="url(#gradiente-${id})"/>`;
+        }
+        markup += `<polyline class="line" stroke="${PALETA[0]}" points="${pontos.join(" ")}"/>`;
+        valores.forEach((valor, indice) => {
+          const cor = cores[indice % cores.length];
+          markup += `<circle cx="${xLinha(indice)}" cy="${y(valor)}" r="3.5" fill="${cor}"><title>${escaparMarkup(rotulos[indice])}: ${formatarNumero(valor)}${sufixo}</title></circle>`;
         });
       }
 
-      if (media != null) {
-        const ym = y(media);
-        html += `<line x1="${L}" x2="${R}" y1="${ym}" y2="${ym}" stroke="#f5c66b" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-        html += `<text x="${L + 3}" y="${ym - 4}" style="fill:#f5c66b">média ${fmt(media)}</text>`;
+      svg.innerHTML = markup;
+    }
+
+    function renderizarGraficos() {
+      if (!dadosDashboard) {
+        return;
       }
-      svg.innerHTML = html;
+
+      const titulos = dadosDashboard.titulosMaisAssistidos;
+      const generos = dadosDashboard.generos;
+      const tituloCores = titulos.map(() => PALETA[0]);
+      const generoCores = generos.map((_, indice) => PALETA[indice % PALETA.length]);
+
+      desenharGrafico(
+        "chart-time",
+        titulos.map((titulo) => titulo.titulo),
+        titulos.map((titulo) => titulo.horasAssistidas),
+        tituloCores,
+        tipoGrafico,
+        " h",
+        true
+      );
+      desenharGrafico(
+        "chart-genre",
+        generos.map((genero) => genero.nome),
+        generos.map((genero) => genero.horasAssistidas),
+        generoCores,
+        tipoGrafico,
+        " h"
+      );
+      renderizarLegenda(generos);
     }
 
-    function renderCharts() {
-      const barras = tipoGrafico === "barras";
-      const topoGen = Math.ceil(Math.max(...generos.flatMap((g) => g.dados)) / 6) * 6;
-      const topoTempo = Math.ceil(Math.max(...duracao) / 30) * 30;
+    function renderizarDashboard(dados) {
+      dadosDashboard = dados;
+      const { resumo, titulosMaisAssistidos, titulosMenosAssistidos, tituloMaisBemAvaliado, generos } = dados;
+      const tituloMaisAssistido = titulosMaisAssistidos[0];
+      const generoMaisAssistido = generos[0];
+      const maxHoras = tituloMaisAssistido ? tituloMaisAssistido.horasAssistidas : 0;
 
+      $("periodo").textContent = resumo.totalTitulos
+        ? `Dados do catálogo • ${formatarNumero(resumo.totalTitulos)} títulos`
+        : "Sem registros de títulos em dados_tratados.";
+      $("kpi-duracao").textContent = formatarNumero(resumo.totalTitulos);
+      $("kpi-duracao-nota").textContent = `Nota média geral: ${formatarNumero(resumo.mediaNota, 2)}`;
+      $("kpi-alta").textContent = tituloMaisAssistido ? tituloMaisAssistido.titulo : "—";
+      $("kpi-alta-nota").textContent = tituloMaisAssistido
+        ? `${formatarNumero(tituloMaisAssistido.horasAssistidas)} horas assistidas`
+        : "Sem dados disponíveis";
+      $("kpi-cresceu").textContent = tituloMaisBemAvaliado
+        ? formatarNumero(tituloMaisBemAvaliado.nota, 2)
+        : "—";
+      $("kpi-cresceu-nota").textContent = tituloMaisBemAvaliado
+        ? `${tituloMaisBemAvaliado.titulo} • ${formatarNumero(tituloMaisBemAvaliado.avaliacoes)} avaliações`
+        : "Sem avaliações disponíveis";
 
-      desenhar("chart-time", tempo, barras ? 0 : 90, barras ? topoTempo : 120, "", tipoGrafico, duracaoMedia);
-      desenhar("chart-genre", generos, 0, topoGen, "%", tipoGrafico);
+      $("tempo-valor").textContent = formatarNumero(resumo.totalHorasAssistidas);
+      $("tempo-delta").textContent = `${formatarNumero(resumo.totalTitulos)} títulos`;
+      $("genero-nome").textContent = generoMaisAssistido ? generoMaisAssistido.nome : "—";
+      const participacaoGenero = generoMaisAssistido && resumo.totalHorasAssistidas > 0
+        ? (generoMaisAssistido.horasAssistidas / resumo.totalHorasAssistidas) * 100
+        : null;
+      $("genero-pct").textContent = participacaoGenero === null
+        ? "Sem horas registradas"
+        : `${formatarNumero(participacaoGenero, 1)}% das horas`;
+
+      $("reco-genero").textContent = tituloMaisBemAvaliado ? tituloMaisBemAvaliado.titulo : "—";
+      $("reco-gen-nome").textContent = tituloMaisBemAvaliado
+        ? formatarNumero(tituloMaisBemAvaliado.nota, 2)
+        : "—";
+      $("reco-gen-nota").textContent = tituloMaisBemAvaliado ? "Nota média registrada" : "Sem avaliações";
+      $("reco-dur").textContent = tituloMaisBemAvaliado
+        ? formatarNumero(tituloMaisBemAvaliado.avaliacoes)
+        : "—";
+      $("reco-dur-nota").textContent = tituloMaisBemAvaliado ? "avaliações recebidas" : "";
+
+      const participacaoAvaliacoes = tituloMaisBemAvaliado && resumo.totalAvaliacoes > 0
+        ? (tituloMaisBemAvaliado.avaliacoes / resumo.totalAvaliacoes) * 100
+        : null;
+      $("reco-confianca").textContent = participacaoAvaliacoes === null
+        ? "—"
+        : `${formatarNumero(participacaoAvaliacoes, 1)}%`;
+      $("reco-meter").style.width = participacaoAvaliacoes === null
+        ? "0%"
+        : `${Math.max(0, Math.min(participacaoAvaliacoes, 100))}%`;
+
+      renderizarRanking("rank-melhores", titulosMaisAssistidos, maxHoras, "up");
+      renderizarRanking("rank-piores", titulosMenosAssistidos, maxHoras, "down");
+      renderizarGraficos();
     }
 
-    $("legend-genre").innerHTML = generos
-      .map((g) => `<span><i style="background:${g.cor}"></i>${g.nome}</span>`)
-      .join("");
-
+    function renderizarErro(erro) {
+      console.error("Erro ao carregar a dashboard:", erro);
+      $("periodo").textContent = "Não foi possível carregar os dados do catálogo.";
+      $("kpi-duracao").textContent = "—";
+      $("kpi-alta").textContent = "—";
+      $("kpi-alta-nota").textContent = "Falha ao carregar os dados";
+      $("kpi-cresceu").textContent = "—";
+      $("kpi-cresceu-nota").textContent = "Falha ao carregar os dados";
+      $("tempo-valor").textContent = "—";
+      $("tempo-delta").textContent = "";
+      $("genero-nome").textContent = "—";
+      $("genero-pct").textContent = "—";
+      $("reco-genero").textContent = "—";
+      $("reco-gen-nome").textContent = "—";
+      $("reco-gen-nota").textContent = "";
+      $("reco-dur").textContent = "—";
+      $("reco-dur-nota").textContent = "";
+      $("reco-confianca").textContent = "—";
+      $("reco-meter").style.width = "0%";
+      renderizarRanking("rank-melhores", [], 0, "up");
+      renderizarRanking("rank-piores", [], 0, "down");
+      $("chart-time").innerHTML = `<text x="50%" y="50%" text-anchor="middle">Falha ao carregar os dados</text>`;
+      $("chart-genre").innerHTML = `<text x="50%" y="50%" text-anchor="middle">Falha ao carregar os dados</text>`;
+      $("legend-genre").replaceChildren();
+    }
 
     const btnPers = $("btnPersonalizar");
     const painel = $("painelPersonalizar");
     const opcoes = document.querySelectorAll(".custom__opt");
 
     function marcarOpcoes() {
-      opcoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tipo === tipoGrafico)));
+      opcoes.forEach((botao) => {
+        botao.setAttribute("aria-pressed", String(botao.dataset.tipo === tipoGrafico));
+      });
     }
 
     function definirTipo(tipo) {
       tipoGrafico = tipo;
-      try { localStorage.setItem("dashTipoGrafico", tipo); } catch (e) { }
+      try {
+        localStorage.setItem("dashTipoGrafico", tipo);
+      } catch (erro) {
+        console.error("Não foi possível salvar a preferência de gráfico:", erro);
+      }
       marcarOpcoes();
-      renderCharts();
+      renderizarGraficos();
     }
 
     function abrirPainel(abrir) {
@@ -493,22 +557,49 @@
       btnPers.setAttribute("aria-expanded", String(abrir));
     }
 
-    btnPers.addEventListener("click", (e) => {
-      e.stopPropagation();
+    btnPers.addEventListener("click", (evento) => {
+      evento.stopPropagation();
       abrirPainel(painel.hidden);
     });
-    opcoes.forEach((b) => b.addEventListener("click", () => definirTipo(b.dataset.tipo)));
-    document.addEventListener("click", (e) => {
-      if (!painel.hidden && !painel.contains(e.target)) abrirPainel(false);
+    opcoes.forEach((botao) => {
+      botao.addEventListener("click", () => definirTipo(botao.dataset.tipo));
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") abrirPainel(false);
+    document.addEventListener("click", (evento) => {
+      if (!painel.hidden && !painel.contains(evento.target)) abrirPainel(false);
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape") abrirPainel(false);
     });
 
+    try {
+      const salvo = localStorage.getItem("dashTipoGrafico");
+      if (salvo === "linhas" || salvo === "barras") tipoGrafico = salvo;
+    } catch (erro) {
+      console.error("Não foi possível carregar a preferência de gráfico:", erro);
+    }
 
     marcarOpcoes();
-    renderCharts();
-    window.addEventListener("resize", renderCharts);
+    window.addEventListener("resize", renderizarGraficos);
+    fetch("/dashboard/dados")
+      .then((resposta) => {
+        if (!resposta.ok) {
+          throw new Error(`A API respondeu com o status ${resposta.status}.`);
+        }
+        return resposta.json();
+      })
+      .then((dados) => {
+        if (
+          !dados ||
+          !dados.resumo ||
+          !Array.isArray(dados.titulosMaisAssistidos) ||
+          !Array.isArray(dados.titulosMenosAssistidos) ||
+          !Array.isArray(dados.generos)
+        ) {
+          throw new TypeError("A API retornou um formato inválido para a dashboard.");
+        }
+        renderizarDashboard(dados);
+      })
+      .catch(renderizarErro);
   </script>
 </body>
 
