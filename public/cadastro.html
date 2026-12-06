@@ -1,128 +1,94 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cadastro</title>
 
-    <link rel="stylesheet" href="./css/cadastro.css" />
-    <script src="./js/sessao.js"></script>
-    <script src="./js/alerta.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro</title>
 
-  <body>
-    <div class="voltar">
-      <a href="./index.html">↩</a>
+  <link rel="stylesheet" href="./css/cadastro.css" />
+  <script src="./js/sessao.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div class="voltar">
+    <a href="./index.html">↩</a>
+  </div>
+
+  <div class="corpo1">
+    <div class="plano">
+      <span>🔴</span>
+      <span id="nomePlano"></span>
+    </div>
+    <div class="titulo">
+      <h1>Inicie seu Cadastro</h1>
+    </div>
+    <div class="sub">
+      Configure suas credenciais para explorar métricas de bilheteria e
+      streaming
     </div>
 
-    <div class="corpo1">
-      <div class="plano">
-        <span>🔴</span>
-        <span id="nomePlano"></span>
+    <div class="campos">
+      <h2 class="secao">Dados de acesso</h2>
+
+      <label for="input_nome">NOME COMPLETO <span id="mensagemnome"></span></label>
+      <input type="text" id="input_nome" placeholder="Ex: Elena Rostova" />
+
+      <label for="input_email">EMAIL PROFISSIONAL <span id="mensagememail"></span></label>
+      <input type="email" id="input_email" placeholder="✉ nome@estudio.com" />
+
+      <label for="input_senha">SENHA DE ACESSO <span id="mensagemsenha"></span></label>
+      <span> Mín. 8 caracteres, com maiúscula, minúscula e número</span>
+      <input type="password" oninput="validacao()" id="input_senha" placeholder="🔒︎ ●●●●●●●● " />
+      <div class="barraForca">
+        <div class="preenchimento" id="preenchimento"></div>
       </div>
-      <div class="titulo">
-        <h1>Complete seu Cadastro</h1>
-      </div>
-      <div class="sub">
-        Configure suas credenciais para explorar métricas de bilheteria e
-        streaming
-      </div>
 
-      <div class="campos">
-        <h2 class="secao">Dados de acesso</h2>
+      <label for="input_senhaConfirmacao">CONFIRMAÇÃO DA SENHA <span id="mensagemconfirm"></span></label>
+      <input type="password" id="input_senhaConfirmacao" placeholder="🔒︎ Repita sua senha" />
 
-        <label for="input_nome"
-          >NOME COMPLETO <span id="mensagemnome"></span
-        ></label>
-        <input type="text" id="input_nome" placeholder="Ex: Elena Rostova" />
+      <h2 class="secao">Dados da empresa</h2>
+      <label for="input_codigo">CÓDIGO DE ACESSO <span id="mensagemcodigo"></span></label>
+      <input type="password" id="input_codigo" onblur="buscarPorCodigo()" placeholder="~~~~~~~~" />
 
-        <label for="input_email"
-          >EMAIL PROFISSIONAL <span id="mensagememail"></span
-        ></label>
-        <input type="email" id="input_email" placeholder="✉ nome@estudio.com" />
+      <label for="input_empresa">NOME DA EMPRESA <span id="mensagemempresa"></span></label>
+      <input type="text" id="input_empresa" readonly placeholder="Ex: Rostova Filmes Ltda" />
 
-        <label for="input_senha"
-          >SENHA DE ACESSO <span id="mensagemsenha"></span
-        ></label>
-        <input
-          type="password"
-          oninput="validacao()"
-          id="input_senha"
-          placeholder="🔒︎ Mín. 8 caracteres, com maiúscula, minúscula e número"
-        />
-        <div class="barraForca">
-          <div class="preenchimento" id="preenchimento"></div>
-        </div>
+      <label for="input_cnpj">CNPJ <span id="mensagemcnpj"></span></label>
+     <input type="text" id="input_cnpj" readonly oninput="mascaraCnpj()" maxlength="18" inputmode="numeric"
+  placeholder="00.000.000/0000-00" />
 
-        <label for="input_senhaConfirmacao"
-          >CONFIRMAÇÃO DA SENHA <span id="mensagemconfirm"></span
-        ></label>
-        <input
-          type="password"
-          id="input_senhaConfirmacao"
-          placeholder="🔒︎ Repita sua senha"
-        />
 
-        <h2 class="secao">Dados da empresa</h2>
-
-        <label for="input_empresa"
-          >NOME DA EMPRESA <span id="mensagemempresa"></span
-        ></label>
-        <input
-          type="text"
-          id="input_empresa"
-          placeholder="Ex: Rostova Filmes Ltda"
-        />
-
-        <label for="input_cnpj">CNPJ <span id="mensagemcnpj"></span></label>
-        <input
-          type="text"
-          id="input_cnpj"
-          oninput="mascaraCnpj()"
-          onblur="buscarPorCnpj()"
-          maxlength="18"
-          inputmode="numeric"
-          placeholder="00.000.000/0000-00"
-        />
-
-        <h2 class="secao">Endereço da empresa</h2>
-
-        <div class="linha">
+      <h2 class="secao">Endereço da empresa</h2>
+<div class="coluna grande">
+          <label for="input_cep">CEP <span id="mensagemcep"></span></label>
+          <input type="text" id="input_cep" readonly oninput="mascaraCep()" maxlength="9" inputmode="numeric"
+  placeholder="Ex: 00000-000" />
+      <div class="linha">
+        
           <div class="coluna grande">
-            <label for="input_rua">RUA <span id="mensagemrua"></span></label>
-            <input type="text" id="input_rua" placeholder="Ex: Av. Paulista" />
+            <label for="input_rua">logradouro <span id="mensagemrua"></span></label>
+            <input type="text" id="input_rua" readonly placeholder="Ex: Av. Paulista" />
+
           </div>
           <div class="coluna pequena">
-            <label for="input_numero"
-              >NÚMERO <span id="mensagemnumero"></span
-            ></label>
-            <input
-              type="text"
-              id="input_numero"
-              inputmode="numeric"
-              placeholder="1000"
-            />
+            <label for="input_numero">NÚMERO <span id="mensagemnumero"></span></label>
+            <input type="text" id="input_numero" readonly inputmode="numeric" placeholder="1000" />
           </div>
         </div>
 
         <div class="linha">
           <div class="coluna grande">
-            <label for="input_cidade"
-              >CIDADE <span id="mensagemcidade"></span
-            ></label>
-            <input type="text" id="input_cidade" placeholder="Ex: São Paulo" />
+            <label for="input_cidade">CIDADE <span id="mensagemcidade"></span></label>
+            <input type="text" id="input_cidade" readonly placeholder="Ex: São Paulo" />
           </div>
           <div class="coluna pequena">
-            <label for="input_estado"
-              >ESTADO <span id="mensagemestado"></span
-            ></label>
-            <select id="input_estado">
+            <label for="input_estado">ESTADO <span id="mensagemestado"></span></label>
+            <select id="input_estado" disabled>
               <option value="">UF</option>
               <option>AC</option>
               <option>AL</option>
@@ -163,10 +129,15 @@
         <div class="login">
           <span>Já possui uma conta? <a href="./login.html">Entrar</a></span>
         </div>
+
       </div>
     </div>
 
     <script>
+
+
+
+
       let senhaForte = false;
 
       const params = new URLSearchParams(window.location.search);
@@ -210,6 +181,12 @@
           .replace(/(\d{4})(\d)/, "$1-$2");
         input_cnpj.value = v;
       }
+      function mascaraCep() {
+        input_cep.value = input_cep.value
+          .replace(/\D/g, "")
+          .slice(0, 8)
+          .replace(/^(\d{5})(\d)/, "$1-$2");
+      }
 
       function checar(valido, idMensagem, texto) {
         document.getElementById(idMensagem).innerHTML = valido
@@ -220,20 +197,31 @@
 
       let fkEmpresa;
 
-      async function buscarPorCnpj() {
-        const cnpj = input_cnpj.value.replace(/\D/g, "");
-        if (cnpj.length !== 14) return;
+      async function buscarPorCodigo() {
+        const codigo = input_codigo.value.trim();
+        if (codigo === "") return;
 
-        const empresa = await fetch(`/empresa/${cnpj}`).then((res) =>
-          res.json(),
-        );
-        if (empresa) {
-          fkEmpresa = empresa[0].idEmpresa;
-          input_empresa.value = empresa[0].nome;
-          input_rua.value = empresa[0].rua;
-          input_numero.value = empresa[0].numero;
-          input_cidade.value = empresa[0].cidade;
-          input_estado.value = empresa[0].estado;
+        try {
+          const resposta = await fetch(`/empresa/codigo/${encodeURIComponent(codigo)}`);
+          const empresa = await resposta.json();
+
+          if (resposta.ok && empresa.length > 0) {
+            fkEmpresa = empresa[0].idEmpresa;
+            input_empresa.value = empresa[0].nome;
+            input_cnpj.value = empresa[0].cnpj;
+            input_cep.value = empresa[0].cep;
+            mascaraCep();
+            input_rua.value = empresa[0].logradouro;
+            input_numero.value = empresa[0].numero;
+            input_cidade.value = empresa[0].cidade;
+            input_estado.value = empresa[0].estado;
+            checar(true, "mensagemcodigo", "");
+          } else {
+            fkEmpresa = undefined;
+            checar(false, "mensagemcodigo", "Código de acesso inválido");
+          }
+        } catch (erro) {
+          console.log(`#ERRO: ${erro}`);
         }
       }
 
@@ -259,6 +247,11 @@
             senha === confirmacao && confirmacao !== "",
             "mensagemconfirm",
             "As senhas não coincidem",
+          ),
+          checar(
+            fkEmpresa !== undefined,
+            "mensagemcodigo",
+            "Informe um código de acesso válido",
           ),
         ];
 
@@ -311,5 +304,6 @@
           });
       }
     </script>
-  </body>
+</body>
+
 </html>

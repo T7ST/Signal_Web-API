@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Administração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./css/acessoEmpresa.css" />
+</head>
+
+<body>
+
+    <header class="topo">
+         <div class="voltar">
+        <a href="./login.html">↩</a>
+    </div>
+        <div class="topo-interno">
+            <div class="logo">
+                <div class="logo-icone"><span class="material-symbols-outlined">corporate_fare</span></div>
+                <span class="titulo">Administração</span>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="conteudo">
+
+        <nav class="tabs" role="tablist" aria-label="Seções administrativas">
+            <button id="tabUsuariosBtn" class="tab-btn ativo" type="button" role="tab" aria-selected="true"
+                aria-controls="tabUsuarios" onclick="selecionarAba('usuarios')">Usuários</button>
+            <button id="tabEmpresasBtn" class="tab-btn" type="button" role="tab" aria-selected="false"
+                aria-controls="tabEmpresas" onclick="selecionarAba('empresas')">Empresas</button>
+            <button id="tabCargoBtn" class="tab-btn" type="button" role="tab" aria-selected="false"
+                aria-controls="tabCargo" onclick="selecionarAba('cargo')">Cargos</button>
+        </nav>
+
+        <section id="tabEmpresas" class="tab-painel" role="tabpanel" aria-labelledby="tabEmpresasBtn" hidden>
+        <section class="resumo">
+            <div>
+                <span class="resumo-rotulo">Diretório corporativo</span>
+                <div class="resumo-linha">
+                    <span id="contador" class="resumo-contador">0</span>
+                    <span class="resumo-texto">empresas registradas</span>
+                </div>
+            </div>
+            <button class="btn-nova" onclick="window.location.href='./acessoEmpresa.html'">
+                <span class="material-symbols-outlined">add_business</span>
+                Nova Empresa
+            </button>
+        </section>
+
+        <div class="busca">
+            <span class="material-symbols-outlined">search</span>
+            <input id="busca" type="text" placeholder="Buscar por nome ou CNPJ..." oninput="renderizar()" />
+            <button title="Limpar" onclick="busca.value=''; renderizar()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <div id="lista" class="lista"></div>
+
+        <div id="vazio" class="vazio">
+            <span class="material-symbols-outlined">search_off</span>
+            <p>Nenhuma empresa encontrada.</p>
+        </div>
+        </section>
+
+        <section id="tabCargo" class="tab-painel" role="tabpanel" aria-labelledby="tabCargoBtn" hidden>
+            <section class="resumo">
+                <div>
+                    <span class="resumo-rotulo">Diretório de cargos</span>
+                    <div class="resumo-linha">
+                        <span id="contadorCargos" class="resumo-contador">0</span>
+                        <span class="resumo-texto">cargos cadastrados</span>
+                    </div>
+                </div>
+                <button class="btn-nova" type="button" onclick="abrirNovoCargo()">
+                    <span class="material-symbols-outlined">add</span>
+                    Novo Cargo
+                </button>
+            </section>
+
+            <div class="busca">
+                <span class="material-symbols-outlined">search</span>
+                <input id="buscaCargo" type="text" placeholder="Buscar por título ou descrição..."
+                    oninput="renderizarCargos()" />
+                <button type="button" title="Limpar" onclick="limparBuscaCargo()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <div id="listaCargos" class="lista"></div>
+            <div id="vazioCargos" class="vazio">
+                <span class="material-symbols-outlined">search_off</span>
+                <p>Nenhum cargo encontrado.</p>
+            </div>
+        </section>
+
+        <section id="tabUsuarios" class="tab-painel ativo" role="tabpanel" aria-labelledby="tabUsuariosBtn">
+            <section class="resumo">
+                <div>
+                    <span class="resumo-rotulo">Diretório de usuários</span>
+                    <div class="resumo-linha">
+                        <span id="contadorUsuarios" class="resumo-contador">0</span>
+                        <span class="resumo-texto">usuários ativos</span>
+                    </div>
+                </div>
+                <button class="btn-nova" type="button" onclick="abrirNovoUsuario()">
+                    <span class="material-symbols-outlined">person_add</span>
+                    Novo Usuário
+                </button>
+            </section>
+
+            <div class="busca">
+                <span class="material-symbols-outlined">search</span>
+                <input id="buscaUsuario" type="text" placeholder="Buscar por nome, e-mail ou empresa..."
+                    oninput="renderizarUsuarios()" />
+                <button type="button" title="Limpar" onclick="limparBuscaUsuario()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="filtro-usuarios">
+                <label class="campo-rotulo" for="filtroUsuario">Status</label>
+                <select id="filtroUsuario" class="campo campo-select" onchange="renderizarUsuarios()">
+                    <option value="todos">Todos</option>
+                    <option value="ativos">Ativos</option>
+                    <option value="inativos">Inativos</option>
+                </select>
+            </div>
+
+            <div id="listaUsuarios" class="lista"></div>
+            <div id="vazioUsuarios" class="vazio">
+                <span class="material-symbols-outlined">person_search</span>
+                <p>Nenhum usuário encontrado.</p>
+            </div>
+        </section>
+    </main>
+
+
+
+    <div id="modalEdicao" class="modal">
+        <div class="modal-caixa">
+            <h3 id="tituloModal" class="modal-titulo">Editar empresa</h3>
+
+            <label class="campo-rotulo" for="campoNome">Nome da empresa</label>
+            <input id="campoNome" class="campo" type="text" placeholder="Ex: Rostova Filmes Ltda" />
+
+            <label class="campo-rotulo" for="campoCnpj">CNPJ</label>
+            <input id="campoCnpj" class="campo mono" type="text" maxlength="18" inputmode="numeric"
+                placeholder="00.000.000/0000-00" oninput="mascaraCnpj(this)" />
+
+            <p id="erroEdicao" class="erro"></p>
+            <div class="botoes">
+                <button class="btn" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" onclick="salvar()">Salvar</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalExcluir" class="modal">
+        <div class="modal-caixa">
+            <div class="modal-icone"><span class="material-symbols-outlined">delete</span></div>
+            <h3 class="modal-titulo" style="margin-bottom:0">Excluir empresa?</h3>
+            <p class="modal-texto">
+                <strong id="nomeExcluir"></strong> será removida. Essa ação não pode ser desfeita.
+            </p>
+            <div class="botoes">
+                <button class="btn" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" onclick="confirmarExclusao()">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalCargo" class="modal">
+        <div class="modal-caixa">
+            <h3 id="tituloModalCargo" class="modal-titulo">Novo cargo</h3>
+
+            <label class="campo-rotulo" for="campoTituloCargo">Título</label>
+            <input id="campoTituloCargo" class="campo" type="text" maxlength="45" placeholder="Ex: Analista" />
+
+            <label class="campo-rotulo" for="campoDescricaoCargo">Descrição</label>
+            <textarea id="campoDescricaoCargo" class="campo campo-textarea" maxlength="100"
+                placeholder="Descreva as responsabilidades do cargo (opcional)"></textarea>
+
+            <p id="erroCargo" class="erro"></p>
+            <div class="botoes">
+                <button class="btn" type="button" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" type="button" onclick="salvarCargo()">Salvar</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalExcluirCargo" class="modal">
+        <div class="modal-caixa">
+            <div class="modal-icone"><span class="material-symbols-outlined">delete</span></div>
+            <h3 class="modal-titulo" style="margin-bottom:0">Excluir cargo?</h3>
+            <p class="modal-texto">
+                <strong id="nomeExcluirCargo"></strong> será removido. Essa ação não pode ser desfeita.
+            </p>
+            <div class="botoes">
+                <button class="btn" type="button" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" type="button" onclick="confirmarExclusaoCargo()">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalUsuario" class="modal">
+        <div class="modal-caixa">
+            <h3 id="tituloModalUsuario" class="modal-titulo">Novo usuário</h3>
+
+            <label class="campo-rotulo" for="campoNomeUsuario">Nome</label>
+            <input id="campoNomeUsuario" class="campo" type="text" maxlength="100" placeholder="Nome completo" />
+
+            <label class="campo-rotulo" for="campoEmailUsuario">E-mail</label>
+            <input id="campoEmailUsuario" class="campo" type="email" maxlength="100" placeholder="email@empresa.com" />
+
+            <div id="grupoEmpresaUsuario">
+                <label class="campo-rotulo" for="campoEmpresaUsuario">Empresa</label>
+                <select id="campoEmpresaUsuario" class="campo campo-select"></select>
+            </div>
+
+            <div id="grupoSenhaUsuario">
+                <label class="campo-rotulo" for="campoSenhaUsuario">Senha</label>
+                <input id="campoSenhaUsuario" class="campo" type="password" maxlength="255"
+                    placeholder="Senha inicial" />
+            </div>
+
+            <p id="erroUsuario" class="erro"></p>
+            <div class="botoes">
+                <button class="btn" type="button" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" type="button" onclick="salvarUsuario()">Salvar</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalExcluirUsuario" class="modal">
+        <div class="modal-caixa">
+            <div class="modal-icone"><span class="material-symbols-outlined">person_off</span></div>
+            <h3 class="modal-titulo" style="margin-bottom:0">Desativar usuário?</h3>
+            <p class="modal-texto">
+                <strong id="nomeExcluirUsuario"></strong> perderá acesso ao sistema.
+            </p>
+            <div class="botoes">
+                <button class="btn" type="button" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" type="button" onclick="confirmarExclusaoUsuario()">Desativar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalVincularCargo" class="modal">
+        <div class="modal-caixa">
+            <h3 class="modal-titulo">Vincular cargo</h3>
+            <p class="modal-texto"><strong id="nomeUsuarioCargo"></strong></p>
+
+            <label class="campo-rotulo" for="campoCargoUsuario">Cargo</label>
+            <select id="campoCargoUsuario" class="campo campo-select">
+                <option value="">Selecione um cargo</option>
+            </select>
+
+            <p id="erroVinculoCargo" class="erro"></p>
+            <div class="botoes">
+                <button class="btn" type="button" onclick="fecharModais()">Cancelar</button>
+                <button class="btn primario" type="button" onclick="confirmarVinculoCargo()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+</body>
+
+<script>
+    const API = "/empresaAdmin";
+    const CARGO_API = "/cargoAdmin";
+    const USUARIOS_API = "/usuarios";
+    let empresas = [];
+    let idEditando = null, idExcluindo = null;
+    let cargos = [];
+    let idCargoEditando = null, idCargoExcluindo = null;
+    let usuarios = [];
+    let usuariosCarregados = false;
+    let usuarioEditando = null, usuarioExcluindo = null;
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function selecionarAba(aba) {
+        const abas = {
+            empresas: ["tabEmpresas", "tabEmpresasBtn"],
+            cargo: ["tabCargo", "tabCargoBtn"],
+            usuarios: ["tabUsuarios", "tabUsuariosBtn"]
+        };
+        Object.keys(abas).forEach(nome => {
+            const ativa = nome === aba;
+            const [painel, botao] = abas[nome];
+            document.getElementById(painel).hidden = !ativa;
+            document.getElementById(painel).classList.toggle("ativo", ativa);
+            document.getElementById(botao).classList.toggle("ativo", ativa);
+            document.getElementById(botao).setAttribute("aria-selected", String(ativa));
+        });
+        if (aba === "cargo" && cargos.length === 0) carregarCargos();
+        if (aba === "usuarios" && !usuariosCarregados) carregarUsuarios();
+    }
+
+    function formatarCnpj(v) {
+        return String(v).replace(/\D/g, "").slice(0, 14)
+            .replace(/^(\d{2})(\d)/, "$1.$2")
+            .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+            .replace(/\.(\d{3})(\d)/, ".$1/$2")
+            .replace(/(\d{4})(\d)/, "$1-$2");
+    }
+    function mascaraCnpj(el) { el.value = formatarCnpj(el.value); }
+
+    async function carregar() {
+        try {
+            const resp = await fetch(API);
+            if (!resp.ok) throw new Error(await resp.text());
+            const dados = await resp.json();
+            empresas = dados.map(e => ({ id: e.idEmpresa, nome: e.nome, cnpj: formatarCnpj(e.cnpj) }));
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            aviso("Não foi possível carregar as empresas.");
+        }
+        renderizar();
+    }
+
+    function renderizar() {
+        const termo = busca.value.toLowerCase().trim();
+        const termoNum = termo.replace(/\D/g, "");
+        const filtradas = empresas.filter(e =>
+            e.nome.toLowerCase().includes(termo) ||
+            e.cnpj.includes(termo) ||
+            (termoNum && e.cnpj.replace(/\D/g, "").includes(termoNum))
+        );
+        contador.textContent = empresas.length;
+        vazio.classList.toggle("visivel", filtradas.length === 0);
+
+        lista.innerHTML = filtradas.map(e => `
+    <div class="card">
+      <div class="card-linha">
+        <div class="card-info">
+          <div class="card-icone"><span class="material-symbols-outlined">business</span></div>
+          <div class="card-texto">
+            <h3 class="card-nome">${esc(e.nome)}</h3>
+            <span class="card-cnpj">${esc(e.cnpj)}</span>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="btn-icone" title="Editar empresa" onclick="abrirEdicao(${e.id})">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+          <button class="btn-icone perigo" title="Excluir empresa" onclick="abrirExclusao(${e.id})">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </div>
+      </div>
+    </div>`).join("");
+    }
+
+    function fecharModais() {
+        modalEdicao.classList.remove("aberto");
+        modalExcluir.classList.remove("aberto");
+        document.getElementById("modalCargo").classList.remove("aberto");
+        document.getElementById("modalExcluirCargo").classList.remove("aberto");
+        document.getElementById("modalUsuario").classList.remove("aberto");
+        document.getElementById("modalExcluirUsuario").classList.remove("aberto");
+        document.getElementById("modalVincularCargo").classList.remove("aberto");
+    }
+
+    function abrirEdicao(id) {
+        const e = empresas.find(x => x.id === id);
+        if (!e) return;
+        idEditando = id;
+        campoNome.value = e.nome;
+        campoCnpj.value = e.cnpj;
+        erroEdicao.textContent = "";
+        modalEdicao.classList.add("aberto");
+        campoNome.focus();
+    }
+
+    async function salvar() {
+        const nome = campoNome.value.trim(), cnpj = campoCnpj.value.trim();
+        if (nome.length < 3) return erroEdicao.textContent = "Insira um nome válido.";
+        if (cnpj.replace(/\D/g, "").length !== 14) return erroEdicao.textContent = "O CNPJ precisa ter 14 dígitos.";
+
+        try {
+            const resp = await fetch(`${API}/${idEditando}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nome, cnpj })
+            });
+            if (!resp.ok) return erroEdicao.textContent = await resp.text();
+            fecharModais();
+            aviso("Empresa atualizada.");
+            selecionarAba("usuarios");
+            carregar();
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            erroEdicao.textContent = "Erro ao conectar com o servidor.";
+        }
+    }
+
+    function abrirExclusao(id) {
+        idExcluindo = id;
+        nomeExcluir.textContent = empresas.find(e => e.id === id).nome;
+        modalExcluir.classList.add("aberto");
+    }
+
+    async function confirmarExclusao() {
+        try {
+            const resp = await fetch(`${API}/${idExcluindo}`, { method: "DELETE" });
+            fecharModais();
+            if (!resp.ok) return aviso(await resp.text());
+            aviso("Empresa excluída.");
+            carregar();
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            fecharModais();
+            aviso("Erro ao conectar com o servidor.");
+        }
+    }
+
+    async function carregarCargos() {
+        try {
+            const resp = await fetch(CARGO_API);
+            if (!resp.ok) throw new Error(await resp.text());
+            cargos = await resp.json();
+            renderizarCargos();
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            aviso("Não foi possível carregar os cargos.");
+        }
+    }
+
+    function renderizarCargos() {
+        const busca = document.getElementById("buscaCargo");
+        const lista = document.getElementById("listaCargos");
+        const vazio = document.getElementById("vazioCargos");
+        const termo = busca.value.toLowerCase().trim();
+        const filtrados = cargos.filter(c =>
+            String(c.titulo || "").toLowerCase().includes(termo) ||
+            String(c.descricao || "").toLowerCase().includes(termo)
+        );
+        document.getElementById("contadorCargos").textContent = cargos.length;
+        vazio.classList.toggle("visivel", filtrados.length === 0);
+        lista.innerHTML = filtrados.map(c => `
+    <div class="card">
+      <div class="card-linha">
+        <div class="card-info">
+          <div class="card-icone"><span class="material-symbols-outlined">badge</span></div>
+          <div class="card-texto">
+            <h3 class="card-nome">${esc(c.titulo || "")}</h3>
+            <span class="card-descricao">${esc(c.descricao || "Sem descrição")}</span>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="btn-icone" type="button" title="Editar cargo" onclick="abrirEdicaoCargo(${c.idcargos})">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+          <button class="btn-icone perigo" type="button" title="Excluir cargo" onclick="abrirExclusaoCargo(${c.idcargos})">
+            <span class="material-symbols-outlined">delete</span>
+          </button>
+        </div>
+      </div>
+    </div>`).join("");
+    }
+
+    function limparBuscaCargo() {
+        document.getElementById("buscaCargo").value = "";
+        renderizarCargos();
+    }
+
+    function abrirNovoCargo() {
+        idCargoEditando = null;
+        document.getElementById("tituloModalCargo").textContent = "Novo cargo";
+        document.getElementById("campoTituloCargo").value = "";
+        document.getElementById("campoDescricaoCargo").value = "";
+        document.getElementById("erroCargo").textContent = "";
+        document.getElementById("modalCargo").classList.add("aberto");
+        document.getElementById("campoTituloCargo").focus();
+    }
+
+    function abrirEdicaoCargo(id) {
+        const cargo = cargos.find(c => c.idcargos === id);
+        if (!cargo) return;
+        idCargoEditando = id;
+        document.getElementById("tituloModalCargo").textContent = "Editar cargo";
+        document.getElementById("campoTituloCargo").value = cargo.titulo;
+        document.getElementById("campoDescricaoCargo").value = cargo.descricao || "";
+        document.getElementById("erroCargo").textContent = "";
+        document.getElementById("modalCargo").classList.add("aberto");
+        document.getElementById("campoTituloCargo").focus();
+    }
+
+    async function salvarCargo() {
+        const titulo = document.getElementById("campoTituloCargo").value.trim();
+        const descricao = document.getElementById("campoDescricaoCargo").value.trim();
+        const erro = document.getElementById("erroCargo");
+        if (!titulo || titulo.length > 45) return erro.textContent = "Informe um título com até 45 caracteres.";
+        if (descricao.length > 100) return erro.textContent = "A descrição pode ter no máximo 100 caracteres.";
+
+        try {
+            const resp = await fetch(idCargoEditando ? `${CARGO_API}/${idCargoEditando}` : CARGO_API, {
+                method: idCargoEditando ? "PUT" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ titulo, descricao })
+            });
+            if (!resp.ok) return erro.textContent = await resp.text();
+            fecharModais();
+            aviso(idCargoEditando ? "Cargo atualizado." : "Cargo cadastrado.");
+            carregarCargos();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            erro.textContent = "Erro ao conectar com o servidor.";
+        }
+    }
+
+    function abrirExclusaoCargo(id) {
+        const cargo = cargos.find(c => c.idcargos === id);
+        if (!cargo) return;
+        idCargoExcluindo = id;
+        document.getElementById("nomeExcluirCargo").textContent = cargo.titulo;
+        document.getElementById("modalExcluirCargo").classList.add("aberto");
+    }
+
+    async function confirmarExclusaoCargo() {
+        try {
+            const resp = await fetch(`${CARGO_API}/${idCargoExcluindo}`, { method: "DELETE" });
+            if (!resp.ok) {
+                const mensagem = await resp.text();
+                fecharModais();
+                return aviso(mensagem);
+            }
+            fecharModais();
+            aviso("Cargo excluído.");
+            carregarCargos();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            fecharModais();
+            aviso("Erro ao conectar com o servidor.");
+        }
+    }
+
+    async function carregarUsuarios() {
+        try {
+            const resp = await fetch(`${USUARIOS_API}/listar`);
+            if (!resp.ok) throw new Error(await lerMensagemResposta(resp));
+            usuarios = await resp.json();
+            usuariosCarregados = true;
+            renderizarUsuarios();
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            aviso("Não foi possível carregar os usuários.");
+        }
+    }
+
+    function renderizarUsuarios() {
+        const termo = document.getElementById("buscaUsuario").value.toLowerCase().trim();
+        const filtro = document.getElementById("filtroUsuario").value;
+        const lista = document.getElementById("listaUsuarios");
+        const filtrados = usuarios.filter(u => {
+            const ativo = Number(u.ativo) === 1;
+            const correspondeStatus = filtro === "todos" ||
+                (filtro === "ativos" && ativo) ||
+                (filtro === "inativos" && !ativo);
+            const correspondeBusca =
+                String(u.nome || "").toLowerCase().includes(termo) ||
+                String(u.email || "").toLowerCase().includes(termo) ||
+                String(u.empresa || "").toLowerCase().includes(termo) ||
+                String(u.cargo || "").toLowerCase().includes(termo);
+            return correspondeStatus && correspondeBusca;
+        });
+        document.getElementById("contadorUsuarios").textContent = filtrados.length;
+        document.getElementById("vazioUsuarios").classList.toggle("visivel", filtrados.length === 0);
+        lista.innerHTML = filtrados.map(u => `
+    <div class="card usuario-card ${Number(u.ativo) === 1 ? "" : "usuario-inativo"}">
+      <div class="card-linha">
+        <div class="card-info">
+          <div class="card-icone"><span class="material-symbols-outlined">person</span></div>
+          <div class="card-texto">
+            <h3 class="card-nome">${esc(u.nome)}</h3>
+            <span class="usuario-email">${esc(u.email)}</span>
+            <span class="card-descricao">${esc(u.empresa)} · ${esc(u.cargo || "Cargo não definido")}</span>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="btn-icone" type="button" title="Vincular cargo"
+              onclick="abrirVinculoCargo(${u.idUsuario}, ${u.fkEmpresa})">
+            <span class="material-symbols-outlined">assignment_ind</span>
+          </button>
+          <button class="btn-icone" type="button" title="Editar usuário"
+              onclick="abrirEdicaoUsuario(${u.idUsuario}, ${u.fkEmpresa})">
+            <span class="material-symbols-outlined">edit</span>
+          </button>
+          <button class="btn-icone ${Number(u.ativo) === 1 ? "perigo" : "ativar"}" type="button"
+              title="${Number(u.ativo) === 1 ? "Desativar usuário" : "Ativar usuário"}"
+              onclick="${Number(u.ativo) === 1
+                  ? `abrirExclusaoUsuario(${u.idUsuario}, ${u.fkEmpresa})`
+                  : `ativarUsuario(${u.idUsuario}, ${u.fkEmpresa})`}">
+            <span class="material-symbols-outlined">${Number(u.ativo) === 1 ? "person_off" : "person_add"}</span>
+          </button>
+        </div>
+      </div>
+    </div>`).join("");
+    }
+
+    function limparBuscaUsuario() {
+        document.getElementById("buscaUsuario").value = "";
+        renderizarUsuarios();
+    }
+
+    async function carregarEmpresasUsuarios() {
+        const resp = await fetch(API);
+        if (!resp.ok) throw new Error(await lerMensagemResposta(resp));
+        const empresas = await resp.json();
+        const select = document.getElementById("campoEmpresaUsuario");
+        select.innerHTML = '<option value="">Selecione uma empresa</option>' +
+            empresas.map(e => `<option value="${e.idEmpresa}">${esc(e.nome)}</option>`).join("");
+        return empresas;
+    }
+
+    async function abrirNovoUsuario() {
+        try {
+            const empresas = await carregarEmpresasUsuarios();
+            if (empresas.length === 0) {
+                aviso("Cadastre uma empresa antes de criar um usuário.");
+                return;
+            }
+            usuarioEditando = null;
+            document.getElementById("tituloModalUsuario").textContent = "Novo usuário";
+            document.getElementById("campoNomeUsuario").value = "";
+            document.getElementById("campoEmailUsuario").value = "";
+            document.getElementById("campoEmpresaUsuario").disabled = false;
+            document.getElementById("campoSenhaUsuario").value = "";
+            document.getElementById("grupoSenhaUsuario").hidden = false;
+            document.getElementById("erroUsuario").textContent = "";
+            document.getElementById("modalUsuario").classList.add("aberto");
+            document.getElementById("campoNomeUsuario").focus();
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            aviso("Não foi possível carregar as empresas.");
+        }
+    }
+
+    function abrirEdicaoUsuario(id, fkEmpresa) {
+        const usuario = usuarios.find(u =>
+            String(u.idUsuario) === String(id) && String(u.fkEmpresa) === String(fkEmpresa)
+        );
+        if (!usuario) return;
+        usuarioEditando = { id: usuario.idUsuario, fkEmpresa: usuario.fkEmpresa };
+        document.getElementById("tituloModalUsuario").textContent = "Editar usuário";
+        document.getElementById("campoNomeUsuario").value = usuario.nome;
+        document.getElementById("campoEmailUsuario").value = usuario.email;
+        document.getElementById("campoEmpresaUsuario").innerHTML =
+            `<option value="${usuario.fkEmpresa}">${esc(usuario.empresa)}</option>`;
+        document.getElementById("campoEmpresaUsuario").disabled = true;
+        document.getElementById("grupoSenhaUsuario").hidden = true;
+        document.getElementById("erroUsuario").textContent = "";
+        document.getElementById("modalUsuario").classList.add("aberto");
+        document.getElementById("campoNomeUsuario").focus();
+    }
+
+    async function lerMensagemResposta(resp) {
+        const texto = await resp.text();
+        try {
+            const dados = JSON.parse(texto);
+            return typeof dados === "string" ? dados : dados.mensagem || texto;
+        } catch (erro) {
+            return texto;
+        }
+    }
+
+    async function salvarUsuario() {
+        const nome = document.getElementById("campoNomeUsuario").value.trim();
+        const email = document.getElementById("campoEmailUsuario").value.trim();
+        const fkEmpresa = document.getElementById("campoEmpresaUsuario").value;
+        const senha = document.getElementById("campoSenhaUsuario").value;
+        const erro = document.getElementById("erroUsuario");
+        if (!nome || !email) return erro.textContent = "Informe nome e e-mail.";
+        if (!usuarioEditando && (!fkEmpresa || !senha))
+            return erro.textContent = "Selecione uma empresa e informe a senha inicial.";
+
+        const editar = usuarioEditando !== null;
+        const endpoint = editar
+            ? `${USUARIOS_API}/${usuarioEditando.id}/${usuarioEditando.fkEmpresa}`
+            : `${USUARIOS_API}/cadastrar`;
+        const corpo = editar ? { nome, email } : { nome, email, senha, fkEmpresa };
+
+        try {
+            const resp = await fetch(endpoint, {
+                method: editar ? "PUT" : "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(corpo)
+            });
+            if (!resp.ok) return erro.textContent = await lerMensagemResposta(resp);
+            fecharModais();
+            aviso(editar ? "Usuário atualizado." : "Usuário cadastrado.");
+            await carregarUsuarios();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            erro.textContent = "Erro ao conectar com o servidor.";
+        }
+    }
+
+    function abrirExclusaoUsuario(id, fkEmpresa) {
+        const usuario = usuarios.find(u =>
+            String(u.idUsuario) === String(id) && String(u.fkEmpresa) === String(fkEmpresa)
+        );
+        if (!usuario) return;
+        usuarioExcluindo = { id: usuario.idUsuario, fkEmpresa: usuario.fkEmpresa };
+        document.getElementById("nomeExcluirUsuario").textContent = usuario.nome;
+        document.getElementById("modalExcluirUsuario").classList.add("aberto");
+    }
+
+    async function confirmarExclusaoUsuario() {
+        try {
+            const { id, fkEmpresa } = usuarioExcluindo;
+            const resp = await fetch(`${USUARIOS_API}/excluir/${id}/${fkEmpresa}`, { method: "PUT" });
+            if (!resp.ok) {
+                const mensagem = await lerMensagemResposta(resp);
+                fecharModais();
+                return aviso(mensagem);
+            }
+            fecharModais();
+            aviso("Usuário desativado.");
+            await carregarUsuarios();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            fecharModais();
+            aviso("Erro ao conectar com o servidor.");
+        }
+    }
+
+    async function ativarUsuario(id, fkEmpresa) {
+        try {
+            const resp = await fetch(`${USUARIOS_API}/ativar/${id}/${fkEmpresa}`, { method: "PUT" });
+            if (!resp.ok) {
+                const mensagem = await lerMensagemResposta(resp);
+                return aviso(mensagem);
+            }
+            aviso("Usuário ativado.");
+            await carregarUsuarios();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            aviso("Erro ao conectar com o servidor.");
+        }
+    }
+
+    let usuarioCargoVinculo = null;
+
+    async function abrirVinculoCargo(id, fkEmpresa) {
+        const usuario = usuarios.find(u =>
+            String(u.idUsuario) === String(id) && String(u.fkEmpresa) === String(fkEmpresa)
+        );
+        if (!usuario) return;
+
+        try {
+            const resp = await fetch(CARGO_API);
+            if (!resp.ok) throw new Error(await lerMensagemResposta(resp));
+            const cargosDisponiveis = await resp.json();
+            const select = document.getElementById("campoCargoUsuario");
+            select.innerHTML = '<option value="">Selecione um cargo</option>' +
+                cargosDisponiveis.map(c =>
+                    `<option value="${c.idcargos}" ${Number(c.idcargos) === Number(usuario.fkcargo) ? "selected" : ""}>${esc(c.titulo)}</option>`
+                ).join("");
+            usuarioCargoVinculo = { id: usuario.idUsuario, fkEmpresa: usuario.fkEmpresa };
+            document.getElementById("nomeUsuarioCargo").textContent = usuario.nome;
+            document.getElementById("erroVinculoCargo").textContent = "";
+            document.getElementById("modalVincularCargo").classList.add("aberto");
+        } catch (erro) {
+            console.log("#ERRO:", erro);
+            aviso("Não foi possível carregar os cargos.");
+        }
+    }
+
+    async function confirmarVinculoCargo() {
+        const cargoId = Number(document.getElementById("campoCargoUsuario").value);
+        const erro = document.getElementById("erroVinculoCargo");
+        if (!usuarioCargoVinculo || !Number.isSafeInteger(cargoId) || cargoId <= 0) {
+            erro.textContent = "Selecione um cargo.";
+            return;
+        }
+
+        try {
+            const resp = await fetch(
+                `${USUARIOS_API}/vincular/${usuarioCargoVinculo.id}/${usuarioCargoVinculo.fkEmpresa}`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ cargoId })
+                }
+            );
+            if (!resp.ok) {
+                erro.textContent = await lerMensagemResposta(resp);
+                return;
+            }
+            fecharModais();
+            aviso("Cargo vinculado ao usuário.");
+            await carregarUsuarios();
+        } catch (falha) {
+            console.log("#ERRO:", falha);
+            erro.textContent = "Erro ao conectar com o servidor.";
+        }
+    }
+
+    let timer;
+    function aviso(msg) {
+        toast.textContent = msg;
+        toast.classList.add("visivel");
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("visivel"), 3200);
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModais(); });
+    [
+        modalEdicao,
+        modalExcluir,
+        document.getElementById("modalCargo"),
+        document.getElementById("modalExcluirCargo"),
+        document.getElementById("modalUsuario"),
+        document.getElementById("modalExcluirUsuario"),
+        document.getElementById("modalVincularCargo")
+    ]
+        .forEach(m => m.addEventListener("click", e => { if (e.target === m) fecharModais(); }));
+
+    carregar();
+</script>
+
+</html>

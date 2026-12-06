@@ -1,5 +1,5 @@
-// var ambiente_processo = 'producao';
-var ambiente_processo = "desenvolvimento";
+var ambiente_processo = "producao";
+// var ambiente_processo = "desenvolvimento";
 
 var caminho_env = ambiente_processo === "producao" ? ".env" : ".env.dev";
 // Acima, temos o uso do operador ternário para definir o caminho do arquivo .env
@@ -23,6 +23,9 @@ var logRouter = require("./src/routes/log");
 var recomendacaoRouter = require("./src/routes/recomendacao");
 var assinaturaRouter = require("./src/routes/assinatura");
 var transacaoRouter = require("./src/routes/transacao");
+var administradorRouter = require("./src/routes/administrador");
+var empresaAdminRouter = require("./src/routes/empresaAdmin");
+var cargoAdminRouter = require("./src/routes/cargoAdmin");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -30,6 +33,10 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use(cors());
 
+
+app.use("/empresaAdmin", empresaAdminRouter);
+app.use("/cargoAdmin", cargoAdminRouter);
+app.use("/administrador", administradorRouter);
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
 app.use("/empresa", empresaRouter);

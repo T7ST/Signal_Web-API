@@ -23,8 +23,7 @@
   <header class="topbar">
     <div class="topbar__inner">
       <div class="brand">
-        <img class="brand__logo" alt="Logo Signal"
-          src="./img/logo.png">
+        <img class="brand__logo" alt="Logo Signal" src="./img/logo.png">
         <div class="brand__text">
           <span class="brand__name">Signal</span>
           <span class="brand__page label-sm">Perfil</span>
@@ -32,12 +31,8 @@
       </div>
 
       <div class="topbar__actions">
-        <button class="icon-btn" type="button" aria-label="Notificações">
-          <span class="material-symbols-outlined">notifications</span>
-          <span class="icon-btn__dot"></span>
-        </button>
         <div class="topbar__avatar">
-          <img alt="Perfil"
+          <img id="topbar-avatar" alt="Perfil"
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbLxPUhX-FFr9kMtpGov-6pbcfpw2G8RyrPFFEXRB-GNhPQoYST-M8Mi3jaoeMbNNRM_C79_eHwoAD4Fxbw5tzpzHMuZeXvBQ-Mv86SQknrMm_tMTeU3P4cH9WFz0WkhZxi1JIS1MXfnbskxeQtDADfKKEeg9V2HD2y6HKJ10666oL6PKUeRdiN_T3753mytJADZ49VneEhz-xrJMVsaFjA7bb6fEiD9xauZMljMKU4sivUC0XwqaYwg" />
         </div>
       </div>
@@ -62,20 +57,18 @@
             <button class="avatar__edit" id="avatar-edit-btn" type="button" aria-label="Alterar foto de avatar">
               <span class="material-symbols-outlined">photo_camera</span>
             </button>
+            <input id="avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
           </div>
+          <span class="avatar-status label-sm" id="avatar-status" role="status" aria-live="polite"></span>
 
-          <h1 class="hero__name" id="hero-name">Carlos Mendonça</h1>
-          <p class="hero__role">Head de Aquisição &amp; Curadoria</p>
+          <h1 class="hero__name" id="hero-name">Carregando...</h1>
+          <p class="hero__role" id="hero-role">Carregando...</p>
 
           <div class="badge label-sm">
             <span class="badge__dot"></span>
-            <span>Membro Pro / Curador</span>
+            <span>Membro Pro</span>
           </div>
 
-          <button class="btn-chip label-md" type="button">
-            <span class="material-symbols-outlined">wallpaper</span>
-            <span>Alterar Imagem de Fundo</span>
-          </button>
         </div>
       </section>
 
@@ -88,34 +81,37 @@
             </div>
             <h2 class="card__title">Assinatura &amp; Faturamento</h2>
           </div>
-          <span class="status-pill label-sm">
+          <span class="status-pill label-sm" id="subscription-status" aria-live="polite">
             <span class="status-pill__dot"></span>
-            ATIVO
+            <span id="subscription-status-label">CARREGANDO</span>
           </span>
         </div>
 
         <div class="plan">
           <div>
             <span class="plan__label label-sm">Plano Atual</span>
-            <span class="plan__name">Signal Pro</span>
-            <span class="plan__cycle">Ciclo Anual • Renovação em Out/2025</span>
+            <span class="plan__name" id="subscription-plan">Carregando assinatura...</span>
+            <span class="plan__cycle" id="subscription-cycle"></span>
           </div>
-          <span class="plan__price label-lg">R$ 1.890/ano</span>
+          <span class="plan__price label-lg" id="subscription-price"></span>
         </div>
 
         <div class="plan-actions">
-          <button class="plan-action label-sm" type="button">
-            <span class="material-symbols-outlined">credit_card</span>
-            Trocar Pagamento
+          <button class="plan-action label-sm" id="change-plan-btn" type="button" disabled>
+            <span class="material-symbols-outlined">swap_horiz</span>
+            Trocar Plano
           </button>
-          <button class="plan-action label-sm" type="button">
+          <button class="plan-action label-sm" id="view-invoices-btn" type="button">
             <span class="material-symbols-outlined">receipt_long</span>
             Ver Faturas
           </button>
-          <!-- Botão vermelho com "X" no lugar do ícone de configuração -->
-          <button class="plan-action plan-action--danger label-sm" id="cancel-plan-btn" type="button">
+          <button class="plan-action plan-action--danger label-sm" id="cancel-plan-btn" type="button" hidden>
             <span class="material-symbols-outlined">close</span>
-            Cancelar Plano
+            Cancelar Assinatura
+          </button>
+          <button class="plan-action label-sm" id="reactivate-plan-btn" type="button" hidden>
+            <span class="material-symbols-outlined">autorenew</span>
+            Reativar Assinatura
           </button>
         </div>
       </section>
@@ -134,8 +130,7 @@
             <label class="field__label label-md" for="user-name">Nome Completo</label>
             <div class="field__control">
               <span class="material-symbols-outlined">person</span>
-              <input class="field__input" id="user-name" name="nome" type="text" autocomplete="name" required
-                value="Carlos Mendonça" />
+              <input class="field__input" id="user-name" name="nome" type="text" autocomplete="name" required />
             </div>
           </div>
 
@@ -143,13 +138,13 @@
             <label class="field__label label-md" for="user-email">E-mail Corporativo</label>
             <div class="field__control">
               <span class="material-symbols-outlined">mail</span>
-              <input class="field__input" id="user-email" name="email" type="email" autocomplete="email" required
-                value="carlos@Signal.io" />
+              <input class="field__input" id="user-email" name="email" type="email" autocomplete="email" required />
             </div>
           </div>
 
           <div class="form__footer">
-            <span class="form__status label-sm" id="save-status" role="status" aria-live="polite">Modificações salvas!</span>
+            <span class="form__status label-sm" id="save-status" role="status" aria-live="polite">Modificações
+              salvas!</span>
             <button class="btn-primary label-lg" id="save-btn" type="submit">
               <span class="material-symbols-outlined">check</span>
               <span>Salvar Alterações</span>
@@ -169,23 +164,21 @@
 
         <div class="list">
 
-
-          <!-- Alertas XLS -->
           <div class="row">
             <div class="row__info">
               <span class="material-symbols-outlined">table_chart</span>
               <div class="row__text">
-                <span class="row__title">Alertas de Novos XLS</span>
-                <span class="row__desc">Notificar ao processar planilhas de bilheteria</span>
+                <span class="row__title" id="notif-title">Alertas Via Slack</span>
+                <span class="row__desc" id="notif-desc">Notificar ao possuir atualização disponível</span>
               </div>
             </div>
             <label class="switch">
-              <input class="switch__input sr-only" id="toggle-xls" type="checkbox" checked />
+              <input class="switch__input sr-only" id="toggle-notificacao-slack" type="checkbox"
+                aria-labelledby="notif-title" aria-describedby="notif-desc" />
               <span class="switch__track"></span>
             </label>
           </div>
-
-
+          <span class="form__status label-sm" id="pref-status" role="status" aria-live="polite"></span>
         </div>
       </section>
 
@@ -216,6 +209,12 @@
 
       <!-- Sair -->
       <div class="logout">
+
+        <button class="btn-logout label-lg" id="excluir-conta" type="button">
+          <span class="material-symbols-outlined">delete</span>
+          <span>Excluir minha conta</span>
+        </button>
+
         <button class="btn-logout label-lg" id="logout-btn" type="button">
           <span class="material-symbols-outlined">logout</span>
           <span>Sair da Conta</span>
@@ -267,11 +266,12 @@
     </form>
   </dialog>
 
-  <!-- ================= MODAL: CANCELAR PLANO ================= -->
-  <dialog class="modal" id="cancel-modal" aria-labelledby="cancel-modal-title">
+  <!-- ================= MODAL: CANCELAR ASSINATURA ================= -->
+  <dialog class="modal" id="cancel-modal" aria-labelledby="subscription-action-title">
     <div class="modal__form form">
-      <h2 class="modal__title" id="cancel-modal-title">Cancelar plano?</h2>
-      <p class="modal__hint">Seu plano Signal Pro será cancelado e você sairá da conta agora.</p>
+      <h2 class="modal__title" id="subscription-action-title">Cancelar assinatura?</h2>
+      <p class="modal__hint" id="subscription-action-hint">A assinatura será marcada como cancelada e a data de fim será
+        atualizada. Você continuará na sua conta.</p>
 
       <p class="modal__error" id="cancel-error" role="alert"></p>
 
@@ -279,8 +279,48 @@
         <button class="btn-ghost label-lg" id="cancel-keep" type="button">Manter plano</button>
         <button class="btn-primary label-lg" id="cancel-confirm" type="button">
           <span class="material-symbols-outlined">close</span>
-          <span>Cancelar e sair</span>
+          <span>Cancelar assinatura</span>
         </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= MODAL: TROCAR PLANO ================= -->
+  <dialog class="modal" id="change-plan-modal" aria-labelledby="change-plan-title">
+    <div class="modal__form form">
+      <h2 class="modal__title" id="change-plan-title">Trocar plano</h2>
+      <p class="modal__hint">Selecione o novo plano para esta assinatura.</p>
+      <div class="field">
+        <label class="field__label label-md" for="change-plan-select">Plano</label>
+        <div class="field__control">
+          <span class="material-symbols-outlined">workspace_premium</span>
+          <select class="field__input" id="change-plan-select" disabled>
+            <option value="">Carregando planos...</option>
+          </select>
+        </div>
+      </div>
+      <p class="modal__error" id="change-plan-error" role="alert"></p>
+      <div class="modal__actions">
+        <button class="btn-ghost label-lg" id="change-plan-close" type="button">Voltar</button>
+        <button class="btn-primary label-lg" id="change-plan-submit" type="button" disabled>
+          <span class="material-symbols-outlined">check</span>
+          <span>Salvar plano</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= MODAL: FATURAS ================= -->
+  <dialog class="modal invoices-modal" id="invoices-modal" aria-labelledby="invoices-modal-title">
+    <div class="modal__form form">
+      <h2 class="modal__title" id="invoices-modal-title">Transações da assinatura</h2>
+      <p class="modal__hint">Histórico de pagamentos registrados para este plano.</p>
+      <p class="modal__error" id="invoices-error" role="alert"></p>
+      <ul class="invoice-list" id="invoice-list" aria-live="polite">
+        <li class="invoice-list__message">Carregando transações...</li>
+      </ul>
+      <div class="modal__actions">
+        <button class="btn-ghost label-lg" id="invoices-close" type="button">Fechar</button>
       </div>
     </div>
   </dialog>
@@ -348,27 +388,66 @@
       });
     }
 
-    /* =====================================================
-       ELEMENTOS
-       ===================================================== */
     const form = document.getElementById('profile-form');
+    const toggleNotificacaoSlack = document.getElementById('toggle-notificacao-slack');
     const saveBtn = document.getElementById('save-btn');
+
     const saveStatus = document.getElementById('save-status');
     const inputName = document.getElementById('user-name');
     const inputEmail = document.getElementById('user-email');
     const heroName = document.getElementById('hero-name');
+    const heroRole = document.getElementById('hero-role');
     const heroAvatar = document.getElementById('hero-avatar');
+    const topbarAvatar = document.getElementById('topbar-avatar');
+    const subscriptionStatusLabel = document.getElementById('subscription-status-label');
+    const subscriptionPlan = document.getElementById('subscription-plan');
+    const subscriptionCycle = document.getElementById('subscription-cycle');
+    const subscriptionPrice = document.getElementById('subscription-price');
+    const cancelPlanButton = document.getElementById('cancel-plan-btn');
+    const reactivatePlanButton = document.getElementById('reactivate-plan-btn');
+    let idAssinaturaAtual = null;
+    let idPlanoAtual = null;
+    let planosDisponiveis = [];
+    const changePlanButton = document.getElementById('change-plan-btn');
+    let assinaturaAtual = null;
 
-    /* =====================================================
-       DADOS PESSOAIS
-       ===================================================== */
+    function caminhoFotoPerfil(nomeArquivo) {
+      return '/uploads/perfil/' + encodeURIComponent(nomeArquivo);
+    }
 
-    // Reflete os dados do usuário em toda a tela (inclui o nome embaixo da foto)
     function applyProfile(user) {
       inputName.value = user.nome;
       inputEmail.value = user.email;
       heroName.textContent = user.nome;
+      if (Object.prototype.hasOwnProperty.call(user, 'cargo')) {
+        heroRole.textContent = user.cargo || 'Cargo não definido';
+      }
       heroAvatar.alt = 'Avatar de ' + user.nome;
+      topbarAvatar.alt = 'Perfil de ' + user.nome;
+      if (user.fotoPerfil) {
+        heroAvatar.src = caminhoFotoPerfil(user.fotoPerfil);
+        topbarAvatar.src = caminhoFotoPerfil(user.fotoPerfil);
+      }
+      setNotifUI(user.notificacaoSlack);
+    }
+
+    async function buscarDadosUsuario() {
+      const idUsuario = sessionStorage.getItem("ID_USUARIO");
+      const fkEmpresa = sessionStorage.getItem("FK_EMPRESA");
+
+      if (!idUsuario || !fkEmpresa) {
+        throw new Error("Usuário não identificado. Faça login novamente.");
+      }
+
+      const resposta = await fetch(`/usuarios/${idUsuario}/${fkEmpresa}`);
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+        throw new Error(dados.mensagem || "Erro ao buscar usuário.");
+      }
+
+      return dados;
     }
 
     function showStatus(message, isError = false) {
@@ -379,14 +458,351 @@
       showStatus.timer = setTimeout(() => saveStatus.classList.remove('is-visible'), 2500);
     }
 
-    // Carrega os dados do banco ao abrir a página
     (async function loadProfile() {
       try {
-        applyProfile(await api('/usuarios/me'));
+        const usuario = await buscarDadosUsuario();
+        applyProfile(usuario);
       } catch (err) {
         showStatus(err.message, true);
       }
     })();
+
+    (async function loadSubscription() {
+      try {
+        const idUsuario = sessionStorage.getItem('ID_USUARIO');
+        if (!idUsuario) throw new Error('Não foi possível identificar o usuário.');
+
+        const resposta = await fetch('/assinatura/' + encodeURIComponent(idUsuario));
+        const dados = await resposta.json().catch(() => null);
+        if (!resposta.ok) {
+          throw new Error(typeof dados === 'string' ? dados : 'Não foi possível carregar a assinatura.');
+        }
+        if (!Array.isArray(dados)) {
+          throw new Error('A resposta de assinatura está em um formato inválido.');
+        }
+
+        const assinatura = dados[0];
+        if (!assinatura) {
+          subscriptionStatusLabel.textContent = 'SEM ASSINATURA';
+          subscriptionPlan.textContent = 'Nenhum plano contratado';
+          subscriptionCycle.textContent = 'Não há dados de faturamento disponíveis.';
+          subscriptionPrice.textContent = '—';
+          return;
+        }
+
+        idAssinaturaAtual = assinatura.idAssinatura;
+        idPlanoAtual = Number(assinatura.fkPlano);
+        assinaturaAtual = assinatura;
+        changePlanButton.disabled = false;
+        const plano = assinatura.titulo || 'Plano não identificado';
+        const periodicidade = /mensal/i.test(plano) ? 'Mensal' : /anual/i.test(plano) ? 'Anual' : '';
+        const dataFim = assinatura.dataFim
+          ? new Date(assinatura.dataFim).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })
+          : '';
+        const assinaturaAtiva = String(assinatura.statusAssinatura || '').toLowerCase() === 'ativo';
+
+        const preco = Number(assinatura.preco);
+
+        subscriptionStatusLabel.textContent = String(assinatura.statusAssinatura || 'INDEFINIDO').toUpperCase();
+        subscriptionPlan.textContent = plano;
+        subscriptionCycle.textContent = [
+          periodicidade ? 'Ciclo ' + periodicidade : '',
+          dataFim ? (assinaturaAtiva ? 'Renovação em ' : 'Encerrada em ') + dataFim : ''
+        ].filter(Boolean).join(' • ');
+        subscriptionPrice.textContent = Number.isFinite(preco)
+          ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(preco)
+          + (periodicidade === 'Mensal' ? '/mês' : periodicidade === 'Anual' ? '/ano' : '')
+          : '—';
+        cancelPlanButton.hidden = !assinaturaAtiva;
+        reactivatePlanButton.hidden = assinaturaAtiva;
+      } catch (err) {
+        subscriptionStatusLabel.textContent = 'ERRO';
+        subscriptionPlan.textContent = 'Não foi possível carregar a assinatura';
+        subscriptionCycle.textContent = err.message;
+        subscriptionPrice.textContent = '—';
+        cancelPlanButton.hidden = true;
+        reactivatePlanButton.hidden = true;
+        changePlanButton.disabled = true;
+      }
+    })();
+
+    const changePlanModal = document.getElementById('change-plan-modal');
+    const changePlanSelect = document.getElementById('change-plan-select');
+    const changePlanError = document.getElementById('change-plan-error');
+    const changePlanSubmit = document.getElementById('change-plan-submit');
+
+    changePlanSelect.addEventListener('change', () => {
+      changePlanSubmit.disabled = !changePlanSelect.value || Number(changePlanSelect.value) === idPlanoAtual;
+    });
+
+    changePlanButton.addEventListener('click', async () => {
+      changePlanError.textContent = '';
+      changePlanSelect.replaceChildren();
+      const loadingOption = document.createElement('option');
+      loadingOption.value = '';
+      loadingOption.textContent = 'Carregando planos...';
+      changePlanSelect.appendChild(loadingOption);
+      changePlanSelect.disabled = true;
+      changePlanSubmit.disabled = true;
+      changePlanModal.showModal();
+
+      try {
+        const response = await fetch('/assinatura/planos');
+        const plans = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(plans && plans.mensagem ? plans.mensagem : 'Não foi possível carregar os planos.');
+        }
+        if (!Array.isArray(plans)) {
+          throw new Error('A resposta de planos está em um formato inválido.');
+        }
+
+        planosDisponiveis = plans;
+        changePlanSelect.replaceChildren();
+        planosDisponiveis.forEach((plan) => {
+          const option = document.createElement('option');
+          option.value = plan.idPlano;
+          const price = Number(plan.preco);
+          const formattedPrice = Number.isFinite(price)
+            ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(price)
+            : 'Preço indisponível';
+          option.textContent = (plan.titulo || 'Plano') + ' • ' + formattedPrice;
+          changePlanSelect.appendChild(option);
+        });
+
+        if (!planosDisponiveis.length) {
+          throw new Error('Não há planos disponíveis para seleção.');
+        }
+
+        changePlanSelect.value = String(idPlanoAtual);
+        if (!changePlanSelect.value) {
+          changePlanSelect.selectedIndex = 0;
+        }
+        changePlanSelect.disabled = false;
+        changePlanSubmit.disabled = Number(changePlanSelect.value) === idPlanoAtual;
+      } catch (err) {
+        changePlanSelect.replaceChildren();
+        changePlanError.textContent = err.message;
+      }
+    });
+
+    document.getElementById('change-plan-close').addEventListener('click', () => changePlanModal.close());
+
+    changePlanSubmit.addEventListener('click', async () => {
+      changePlanError.textContent = '';
+      changePlanSubmit.disabled = true;
+
+      try {
+        if (!idAssinaturaAtual || !changePlanSelect.value) {
+          throw new Error('Selecione um plano para continuar.');
+        }
+        if (Number(changePlanSelect.value) === idPlanoAtual) {
+          throw new Error('Selecione um plano diferente do atual.');
+        }
+
+        const response = await fetch('/assinatura/' + encodeURIComponent(idAssinaturaAtual) + '/plano', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idPlano: Number(changePlanSelect.value) })
+        });
+        const result = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(result && result.mensagem ? result.mensagem : 'Não foi possível trocar o plano.');
+        }
+
+        window.location.reload();
+      } catch (err) {
+        changePlanError.textContent = err.message;
+        changePlanSubmit.disabled = false;
+      }
+    });
+
+    const invoicesModal = document.getElementById('invoices-modal');
+    const invoiceList = document.getElementById('invoice-list');
+    const invoicesError = document.getElementById('invoices-error');
+
+    function formatInvoiceDate(value) {
+      if (!value) return 'Data não informada';
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? 'Data não informada'
+        : date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function parseSubscriptionStartDate(value) {
+      if (typeof value !== 'string') return null;
+      const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return null;
+
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      const date = new Date(year, month, day);
+      if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null;
+      return date;
+    }
+
+    function getNextInvoiceDate(assinatura) {
+      const startDate = parseSubscriptionStartDate(assinatura && assinatura.dataInicio);
+      if (!startDate) return null;
+
+      const planoAnual = /anual/i.test(assinatura.titulo || '');
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let periods = 1; periods <= 1200; periods++) {
+        const year = planoAnual
+          ? startDate.getFullYear() + periods
+          : startDate.getFullYear() + Math.floor((startDate.getMonth() + periods) / 12);
+        const month = planoAnual
+          ? startDate.getMonth()
+          : (startDate.getMonth() + periods) % 12;
+        const day = Math.min(startDate.getDate(), new Date(year, month + 1, 0).getDate());
+        const dueDate = new Date(year, month, day);
+
+        if (dueDate >= today) return dueDate;
+      }
+
+      return null;
+    }
+
+    function formatBillingDate(date) {
+      const day = String(date.getDate()).padStart(2, '0');
+      const month = date.toLocaleDateString('pt-BR', { month: 'long' });
+      return day + ' ' + month + ' ' + date.getFullYear();
+    }
+
+    function renderUpcomingInvoice() {
+      if (!assinaturaAtual || String(assinaturaAtual.statusAssinatura || '').toLowerCase() !== 'ativo') {
+        return false;
+      }
+
+      const dueDate = getNextInvoiceDate(assinaturaAtual);
+      if (!dueDate) return false;
+
+      const item = document.createElement('li');
+      item.className = 'invoice invoice--upcoming';
+
+      const heading = document.createElement('div');
+      heading.className = 'invoice__heading';
+
+      const label = document.createElement('strong');
+      label.className = 'invoice__protocol';
+      label.textContent = 'Próxima fatura';
+
+      const status = document.createElement('span');
+      status.className = 'invoice__status';
+      status.textContent = 'A vencer';
+
+      const amount = document.createElement('strong');
+      amount.className = 'invoice__amount';
+      const value = Number(assinaturaAtual.preco);
+      amount.textContent = Number.isFinite(value)
+        ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
+        : 'Valor indisponível';
+
+      const details = document.createElement('p');
+      details.className = 'invoice__details';
+      details.textContent = 'Vencimento: ' + formatBillingDate(dueDate);
+
+      const payButton = document.createElement('a');
+      payButton.className = 'btn-primary label-lg invoice__pay';
+      payButton.textContent = 'Pagar';
+      const planoAnual = /anual/i.test(assinaturaAtual.titulo || '');
+      const planoMensal = /mensal/i.test(assinaturaAtual.titulo || '');
+      payButton.href = planoAnual
+        ? './pagamento.html?plano=anual'
+        : planoMensal
+          ? './pagamento.html?plano=mensal'
+          : './pagamento.html';
+
+      heading.append(label, status);
+      item.append(heading, amount, details, payButton);
+      invoiceList.appendChild(item);
+      return true;
+    }
+
+    function renderInvoices(transactions) {
+      invoiceList.replaceChildren();
+      const hasUpcomingInvoice = renderUpcomingInvoice();
+      if (transactions.length === 0) {
+        if (hasUpcomingInvoice) return;
+        const emptyMessage = document.createElement('li');
+        emptyMessage.className = 'invoice-list__message';
+        emptyMessage.textContent = 'Nenhuma transação registrada para esta assinatura.';
+        invoiceList.appendChild(emptyMessage);
+        return;
+      }
+
+      transactions.forEach((transaction) => {
+        const item = document.createElement('li');
+        item.className = 'invoice';
+
+        const heading = document.createElement('div');
+        heading.className = 'invoice__heading';
+
+        const protocol = document.createElement('strong');
+        protocol.className = 'invoice__protocol';
+        protocol.textContent = transaction.protocolo || 'Transação sem protocolo';
+
+        const status = document.createElement('span');
+        status.className = 'invoice__status';
+        status.textContent = transaction.statusTransacao || 'Status não informado';
+
+        const amount = document.createElement('strong');
+        amount.className = 'invoice__amount';
+        const value = Number(transaction.valor);
+        amount.textContent = Number.isFinite(value)
+          ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value)
+          : 'Valor indisponível';
+
+        const details = document.createElement('p');
+        details.className = 'invoice__details';
+        const method = {
+          cartao: 'Cartão',
+          pix: 'Pix'
+        }[String(transaction.metodoPagamento || '').toLowerCase()] || transaction.metodoPagamento || 'Método não informado';
+        const date = formatInvoiceDate(transaction.dataPagamento || transaction.dataRegistro);
+        details.textContent = method + ' • ' + date;
+
+        heading.append(protocol, status);
+        item.append(heading, amount, details);
+        invoiceList.appendChild(item);
+      });
+    }
+
+    document.getElementById('view-invoices-btn').addEventListener('click', async () => {
+      invoicesError.textContent = '';
+      invoiceList.replaceChildren();
+      const loadingMessage = document.createElement('li');
+      loadingMessage.className = 'invoice-list__message';
+      loadingMessage.textContent = 'Carregando transações...';
+      invoiceList.appendChild(loadingMessage);
+      invoicesModal.showModal();
+
+      try {
+        if (!idAssinaturaAtual) {
+          throw new Error('Não foi possível identificar a assinatura deste usuário.');
+        }
+
+        const response = await fetch('/transacao/assinatura/' + encodeURIComponent(idAssinaturaAtual));
+        const transactions = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(transactions && transactions.mensagem
+            ? transactions.mensagem
+            : 'Não foi possível carregar as transações.');
+        }
+        if (!Array.isArray(transactions)) {
+          throw new Error('A resposta de transações está em um formato inválido.');
+        }
+
+        renderInvoices(transactions);
+      } catch (err) {
+        invoiceList.replaceChildren();
+        invoicesError.textContent = err.message;
+      }
+    });
+
+    document.getElementById('invoices-close').addEventListener('click', () => invoicesModal.close());
 
     // Salva no banco e só então atualiza a tela
     form.addEventListener('submit', async (event) => {
@@ -403,7 +819,22 @@
       saveBtn.disabled = true;
       saveBtn.classList.add('is-pressed');
       try {
-        const atualizado = await api('/usuarios/me', { method: 'PUT', body: dados });
+        const idUsuario = sessionStorage.getItem("ID_USUARIO");
+        const fkEmpresa = sessionStorage.getItem("FK_EMPRESA");
+
+        const resposta = await fetch(`/usuarios/${idUsuario}/${fkEmpresa}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(dados)
+        });
+
+        const atualizado = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(atualizado.mensagem || "Erro ao atualizar perfil.");
+        }
         applyProfile(atualizado);
         showStatus('Modificações salvas!');
       } catch (err) {
@@ -414,7 +845,7 @@
       }
     });
 
-  
+
     const pwdModal = document.getElementById('password-modal');
     const pwdForm = document.getElementById('password-form');
     const pwdCurrent = document.getElementById('pwd-current');
@@ -450,10 +881,33 @@
 
       pwdSubmit.disabled = true;
       try {
-        await api('/usuarios/me/senha', { method: 'PUT', body: { senhaAtual, novaSenha } });
-        pwdModal.close();
+        const idUsuario = sessionStorage.getItem("ID_USUARIO");
+        const fkEmpresa = sessionStorage.getItem("FK_EMPRESA");
+
+        if (!idUsuario || !fkEmpresa) {
+          throw new Error("Usuário não identificado. Faça login novamente.");
+        }
+
+        const resposta = await fetch(`/usuarios/senha/${idUsuario}/${fkEmpresa}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            senhaAtual: senhaAtual,
+            novaSenha: novaSenha
+          })
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(resultado.mensagem || "Erro ao atualizar senha.");
+        }
         document.getElementById('password-updated').textContent = 'Última atualização agora';
         showStatus('Senha alterada!');
+        pwdModal.close();
+
       } catch (err) {
         pwdError.textContent = err.message;
       } finally {
@@ -461,10 +915,10 @@
       }
     });
 
-    const LOGIN_URL = './login.html'; 
+    const LOGIN_URL = './login.html';
 
     async function logout(motivo) {
-      try { await api('/auth/logout', { method: 'POST' }); } catch (e) {  }
+      try { await api('/auth/logout', { method: 'POST' }); } catch (e) { }
       try {
         localStorage.removeItem('signal_token');
         sessionStorage.clear();
@@ -477,8 +931,31 @@
     const cancelModal = document.getElementById('cancel-modal');
     const cancelError = document.getElementById('cancel-error');
     const cancelConfirm = document.getElementById('cancel-confirm');
+    const cancelKeepLabel = document.getElementById('cancel-keep');
+    const cancelConfirmIcon = cancelConfirm.querySelector('.material-symbols-outlined');
+    const cancelModalTitle = document.getElementById('subscription-action-title');
+    const cancelModalHint = document.getElementById('subscription-action-hint');
+    const cancelConfirmLabel = cancelConfirm.querySelector('span:last-child');
+    let subscriptionAction = 'cancelar';
 
     document.getElementById('cancel-plan-btn').addEventListener('click', () => {
+      subscriptionAction = 'cancelar';
+      cancelModalTitle.textContent = 'Cancelar assinatura?';
+      cancelModalHint.textContent = 'A assinatura será marcada como cancelada e a data de fim será atualizada. Você continuará na sua conta.';
+      cancelKeepLabel.textContent = 'Manter assinatura';
+      cancelConfirmIcon.textContent = 'close';
+      cancelConfirmLabel.textContent = 'Cancelar assinatura';
+      cancelError.textContent = '';
+      cancelModal.showModal();
+    });
+
+    reactivatePlanButton.addEventListener('click', () => {
+      subscriptionAction = 'reativar';
+      cancelModalTitle.textContent = 'Reativar assinatura?';
+      cancelModalHint.textContent = 'A assinatura voltará a ficar ativa e a data de fim será removida.';
+      cancelKeepLabel.textContent = 'Voltar';
+      cancelConfirmIcon.textContent = 'autorenew';
+      cancelConfirmLabel.textContent = 'Reativar assinatura';
       cancelError.textContent = '';
       cancelModal.showModal();
     });
@@ -489,18 +966,187 @@
       cancelError.textContent = '';
       cancelConfirm.disabled = true;
       try {
-        await api('/assinatura/cancelar', { method: 'POST' });
-        await logout('plano-cancelado');
+        if (!idAssinaturaAtual) {
+          throw new Error('Não foi possível identificar a assinatura deste usuário.');
+        }
+
+        const response = await fetch('/assinatura/' + encodeURIComponent(idAssinaturaAtual) + '/' + subscriptionAction, {
+          method: 'PATCH'
+        });
+        const resultado = await response.json().catch(() => null);
+        if (!response.ok) {
+          throw new Error(resultado && resultado.mensagem
+            ? resultado.mensagem
+            : 'Não foi possível ' + subscriptionAction + ' a assinatura.');
+        }
+
+        window.location.reload();
       } catch (err) {
         cancelError.textContent = err.message;
+      } finally {
         cancelConfirm.disabled = false;
       }
     });
 
     const avatarBtn = document.getElementById('avatar-edit-btn');
+    const avatarFileInput = document.getElementById('avatar-file-input');
+    const avatarStatus = document.getElementById('avatar-status');
+
     avatarBtn.addEventListener('click', () => {
       avatarBtn.classList.add('is-rotating');
       setTimeout(() => avatarBtn.classList.remove('is-rotating'), 300);
+      avatarFileInput.click();
+    });
+    avatarFileInput.addEventListener('change', async () => {
+      const arquivo = avatarFileInput.files[0];
+      if (!arquivo) return;
+
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+        avatarStatus.textContent = 'Escolha uma imagem JPG, PNG ou WEBP.';
+        avatarStatus.classList.add('is-error');
+        avatarFileInput.value = '';
+        return;
+      }
+      if (arquivo.size > 5 * 1024 * 1024) {
+        avatarStatus.textContent = 'A imagem deve ter no máximo 5 MB.';
+        avatarStatus.classList.add('is-error');
+        avatarFileInput.value = '';
+        return;
+      }
+
+      const idUsuario = sessionStorage.getItem('ID_USUARIO');
+      const fkEmpresa = sessionStorage.getItem('FK_EMPRESA');
+      if (!idUsuario || !fkEmpresa) {
+        avatarStatus.textContent = 'Usuário não identificado. Faça login novamente.';
+        avatarStatus.classList.add('is-error');
+        avatarFileInput.value = '';
+        return;
+      }
+
+      const dados = new FormData();
+      dados.append('fotoPerfil', arquivo);
+      avatarBtn.disabled = true;
+      avatarStatus.textContent = 'Enviando foto...';
+      avatarStatus.classList.remove('is-error');
+      try {
+        const resposta = await fetch(`/usuarios/${encodeURIComponent(idUsuario)}/${encodeURIComponent(fkEmpresa)}/foto-perfil`, {
+          method: 'PUT',
+          body: dados
+        });
+        const resultado = await resposta.json().catch(() => ({}));
+        if (!resposta.ok) {
+          throw new Error(resultado.mensagem || 'Não foi possível atualizar a foto.');
+        }
+        heroAvatar.src = caminhoFotoPerfil(resultado.fotoPerfil);
+        topbarAvatar.src = caminhoFotoPerfil(resultado.fotoPerfil);
+        avatarStatus.textContent = 'Foto de perfil atualizada!';
+      } catch (erro) {
+        avatarStatus.textContent = erro.message;
+        avatarStatus.classList.add('is-error');
+      } finally {
+        avatarBtn.disabled = false;
+        avatarFileInput.value = '';
+      }
+    });
+
+    // Excluir conta
+    document.getElementById('excluir-conta').addEventListener('click', async function () {
+
+      const confirmar = confirm(
+        "Tem certeza que deseja excluir sua conta? Essa ação desativará seu acesso ao SIGNAL."
+      );
+
+      if (!confirmar) {
+        return;
+      }
+
+      const idUsuario = sessionStorage.getItem("ID_USUARIO");
+      const fkEmpresa = sessionStorage.getItem("FK_EMPRESA");
+
+      console.log("ID enviado para exclusão:", idUsuario);
+      console.log("Empresa enviada para exclusão:", fkEmpresa);
+
+      if (!idUsuario || !fkEmpresa) {
+        alert("Não foi possível identificar o usuário.");
+        return;
+      }
+
+      try {
+
+        const resposta = await fetch(`/usuarios/excluir/${idUsuario}/${fkEmpresa}`, {
+          method: "PUT"
+        });
+
+        const dados = await resposta.json();
+
+        if (resposta.ok) {
+
+          alert("Sua conta foi excluída com sucesso!");
+
+          logout();
+
+        } else {
+
+          alert(dados.mensagem || "Não foi possível excluir sua conta.");
+
+        }
+
+      } catch (erro) {
+
+        console.log("Erro ao excluir conta:", erro);
+        alert("Erro de comunicação com o servidor.");
+
+      }
+
+    });
+
+
+
+
+    function setNotifUI(notificacaoSlack) {
+      toggleNotificacaoSlack.checked = notificacaoSlack === true || Number(notificacaoSlack) === 1;
+    }
+
+    const prefStatus = document.getElementById('pref-status');
+
+    function showPrefStatus(message, isError = false) {
+      prefStatus.textContent = message;
+      prefStatus.classList.toggle('is-error', isError);
+      prefStatus.classList.add('is-visible');
+      clearTimeout(showPrefStatus.timer);
+      showPrefStatus.timer = setTimeout(() => prefStatus.classList.remove('is-visible'), 2500);
+    }
+
+    async function salvarPreferencia(notificacaoSlack) {
+      const idUsuario = sessionStorage.getItem('ID_USUARIO');
+      const fkEmpresa = sessionStorage.getItem('FK_EMPRESA');
+      if (!idUsuario || !fkEmpresa) {
+        showPrefStatus('Usuário não identificado. Faça login novamente.', true);
+        return false;
+      }
+
+      try {
+        const resposta = await fetch(`/usuarios/notificacao/${idUsuario}/${fkEmpresa}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ notificacaoSlack })
+        });
+        const dados = await resposta.json().catch(() => ({}));
+        if (!resposta.ok) throw new Error(dados.mensagem || 'Erro ao salvar notificação.');
+        showPrefStatus('Preferência salva!');
+        return true;
+      } catch (err) {
+        showPrefStatus(err.message, true);
+        return false;
+      }
+    }
+
+    toggleNotificacaoSlack.addEventListener('change', async () => {
+      const valorAnterior = !toggleNotificacaoSlack.checked;
+      toggleNotificacaoSlack.disabled = true;
+      const salvou = await salvarPreferencia(toggleNotificacaoSlack.checked);
+      if (!salvou) toggleNotificacaoSlack.checked = valorAnterior;
+      toggleNotificacaoSlack.disabled = false;
     });
   </script>
 </body>

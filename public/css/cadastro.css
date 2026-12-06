@@ -87,7 +87,6 @@ body {
   margin-bottom: 30px;
 }
 
-/*-----------------------FORMULÁRIO----------------------*/
 .campos {
   width: 90%;
   color: #F2F0F6;
@@ -141,8 +140,11 @@ body {
   background-color: #0B0C10;
   color: #FFB4AA;
 }
+.campos span {
+  font-size: small;
+  color: #f8c4be;
+}
 
-/* Linhas com dois campos lado a lado (rua + número, cidade + estado) */
 .linha {
   display: flex;
   gap: 12px;
@@ -171,8 +173,6 @@ body {
   border-radius: 4px;
   transition: width 0.3s ease, background-color 0.3s ease;
 }
-
-/*-----------------------BOTÃO---------------------------*/
 .botao {
   width: 90%;
   margin-top: 30px;
@@ -205,8 +205,50 @@ body {
   color: #FF8A7C;
   font-weight: bold;
 }
+.modal {
+  display: none;              
+  position: fixed;
+  inset: 0;                    
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
 
-/*-----------------------RESPONSIVO----------------------*/
+.modal.aberto {
+  display: flex;
+}
+
+.modal-conteudo {
+  background:rgba(0, 0, 0, 0.5);
+  color: #F2F0F6;
+  padding: 24px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+.modal-conteudo input {
+  width: 100%;
+  padding: 8px;
+  margin: 12px 0 4px;
+  box-sizing: border-box;
+  color: #f8c4be;
+  background-color: #2F3035;
+}
+
+.erro {
+  color: red;
+  font-size: 14px;
+  min-height: 18px;
+  margin: 0 0 10px;
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
 @media (max-width: 600px) {
   .corpo1 {
     padding: 10px 16px 40px;
@@ -227,7 +269,7 @@ body {
   }
   .campos input,
   .campos select {
-    font-size: 16px; /* evita zoom automático no iOS */
+    font-size: 16px; 
   }
   .coluna.pequena {
     min-width: 80px;

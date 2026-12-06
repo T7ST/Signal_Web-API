@@ -34,10 +34,23 @@
 
             <span>Novo na Signal? <a href="./index.html#p">ASSINAR</a></span>
         </div>
+        <div class="login">
+        <span> <a href="./administrador.html" id="linkAdmin">Acesso Administrador</a></span>
+      </div>
        
     </div>
     
-
+<div id="modalSenha" class="modal">
+    <div class="modal-conteudo">
+        <h3>Acesso Administrador</h3>
+        <input type="password" id="campoSenha" placeholder="Digite a senha" />
+        <p id="erroSenha" class="erro"></p>
+        <div class="botoes">
+            <button id="btnEntrar">Entrar</button>
+            <button id="btnCancelar">Cancelar</button>
+        </div>
+    </div>
+</div>
 
 </body>
 
@@ -46,59 +59,117 @@
 <script>
 
 
-    function entrar() {
-        var emailVar = email_input.value;
-        var senhaVar = senha_input.value;
+    const linkAdmin = document.getElementById("linkAdmin");
+    const modal = document.getElementById("modalSenha");
+    const campoSenha = document.getElementById("campoSenha");
+    const erroSenha = document.getElementById("erroSenha");
+    const btnEntrar = document.getElementById("btnEntrar");
+    const btnCancelar = document.getElementById("btnCancelar");
 
-        if (emailVar == "" || senhaVar == "") {
-            console.log("Campos vazios");
-        } else {
-            console.log("FORM LOGIN: ", emailVar);
-            console.log("FORM SENHA: ", senhaVar);
-
-        }
-
-
-        fetch("/usuarios/autenticar", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                emailServer: emailVar,
-                senhaServer: senhaVar
-            })
-        }).then(function (resposta) {
-            console.log("ESTOU NO THEN DO entrar()!")
-
-            if (resposta.ok) {
-                console.log(resposta);
-                window.location = "/dash.html";
-                resposta.json().then(json => {
-                    console.log(json);
-                    console.log(JSON.stringify(json));
-                    sessionStorage.EMAIL_USUARIO = json.email;
-                    sessionStorage.NOME_USUARIO = json.nome;
-                    sessionStorage.ID_USUARIO = json.id;
-                });
-
-            } else {
-
-                console.log("Houve um erro ao tentar realizar o login!");
-
-                resposta.text().then(texto => {
-                    console.error(texto);
-                    // finalizarAguardar(texto);
-                });
-            }
-
-        }).catch(function (erro) {
-            console.log(erro);
+    function validarSenha() {
+      fetch("/administrador/autenticar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senha: campoSenha.value }),
+      })
+        .then(function (resposta) {
+          if (resposta.ok) {
+            window.location.href = "./administrador.html";
+          } else {
+            erroSenha.textContent = "Senha incorreta!";
+            campoSenha.value = "";
+            campoSenha.focus();
+          }
         })
-
-        return false;
+        .catch(function (erro) {
+          console.log(`#ERRO: ${erro}`);
+          erroSenha.textContent = "Erro ao conectar com o servidor.";
+        });
     }
 
+    function abrirModal() {
+      modal.classList.add("aberto");
+      campoSenha.value = "";
+      erroSenha.textContent = "";
+      campoSenha.focus();
+    }
 
+    function fecharModal() {
+      modal.classList.remove("aberto");
+    }
+
+    linkAdmin.addEventListener("click", function (e) {
+      e.preventDefault();
+      abrirModal();
+    });
+
+    btnEntrar.addEventListener("click", validarSenha);
+    btnCancelar.addEventListener("click", fecharModal);
+
+    campoSenha.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") validarSenha();
+      if (e.key === "Escape") fecharModal();
+    });
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) fecharModal();
+    });
+
+
+
+  function entrar() {
+    var emailVar = email_input.value;
+    var senhaVar = senha_input.value;
+
+    if (emailVar == "" || senhaVar == "") {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    console.log("FORM LOGIN:", emailVar);
+
+    fetch("/usuarios/autenticar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            emailServer: emailVar,
+            senhaServer: senhaVar
+        })
+    })
+    .then(function (resposta) {
+
+        if (resposta.ok) {
+            return resposta.json();
+
+        } else {
+            throw new Error("E-mail ou senha inválidos!");
+        }
+
+    })
+    .then(function (json) {
+
+        console.log("Usuário autenticado:", json);
+
+        var usuario = json[0];
+
+        sessionStorage.setItem("ID_USUARIO", usuario.idUsuario);
+        sessionStorage.setItem("FK_EMPRESA", usuario.fkEmpresa);
+        sessionStorage.setItem("NOME_USUARIO", usuario.nome);
+        sessionStorage.setItem("EMAIL_USUARIO", usuario.email);
+
+        console.log("ID salvo:", sessionStorage.getItem("ID_USUARIO"));
+
+        window.location.href = "/dash.html";
+
+    })
+    .catch(function (erro) {
+        console.log("Erro no login:", erro);
+        alert(erro.message);
+    });
+
+    return false;
+}
 
 </script>
