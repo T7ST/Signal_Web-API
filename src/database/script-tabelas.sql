@@ -100,7 +100,7 @@ create table transacao (
 create table dados_tratados (
 	iddadostratados int primary key auto_increment,
     linhaOrigem int,
-    titulo varchar(45),
+    titulo varchar(300),
     disponivelGlobalmente tinyint,
     dataLancamento date,
     horasAssistidas int,
@@ -115,7 +115,7 @@ create table dados_tratados (
 create table historico_log (
 	idHistorico_log int primary key auto_increment,
     nivel varchar(10),
-    mensagem VARCHAR(255),
+    mensagem TEXT,
     origem varchar(45),
     dataRegistro datetime
     );
