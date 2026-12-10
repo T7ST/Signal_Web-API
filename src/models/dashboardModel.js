@@ -113,8 +113,12 @@ function calcularGeneros(linhas, listaMeses) {
     return {
       nome: g.nome,
       participacao: totalHoras > 0 ? (g.horas / totalHoras) * 100 : 0,
+      horas: g.horas,
       valores: listaMeses.map(function (mes) {
         return participacaoNoMes(g, mes);
+      }),
+      horasPorMes: listaMeses.map(function (mes) {
+        return g.porMes[mes] || 0;
       }),
     };
   });
@@ -140,7 +144,7 @@ function calcularGeneros(linhas, listaMeses) {
     });
   }
 
-  return { ranking: ranking, serie: serie, crescimento: crescimento };
+  return { ranking: ranking, serie: serie, crescimento: crescimento, totaisMeses: listaMeses.map(function (mes) { return totalPorMes[mes]; }) };
 }
 
 function buscarDados() {
@@ -222,6 +226,7 @@ function buscarDados() {
       },
       meses: meses,
       generosSerie: generos.serie,
+      totaisMeses: generos.totaisMeses,
       rankingGeneros: generos.ranking,
       crescimento: generos.crescimento,
     };

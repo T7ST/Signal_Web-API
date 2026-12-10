@@ -104,6 +104,21 @@
       border-color: rgba(229, 9, 20, 0.6);
       background: rgba(229, 9, 20, 0.12);
     }
+    /* Layout após remover os cards de horas */
+    .charts { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+
+    /* Dashboard mais compacta (antes ocupava até 1600px) */
+    .topbar__inner,
+    .content { max-width: 1120px; }
+    .content { gap: 14px; padding-top: calc(68px + env(safe-area-inset-top, 0)); }
+    .page-title { font-size: 24px; line-height: 30px; }
+    .card { padding: 14px; }
+    .card__title { font-size: 16px; line-height: 22px; }
+    .kpi__value { font-size: 28px; line-height: 32px; }
+    .kpi-card__value { font-size: 20px; line-height: 26px; }
+    .reco__title { font-size: 20px; line-height: 26px; }
+    .rank__list { gap: 8px; }
   </style>
 </head>
 
@@ -154,23 +169,6 @@
       <section class="card">
         <div class="card__head">
           <div>
-            <h2 class="card__title">Horas por Título (média mensal)</h2>
-            <p class="card__sub">Horas por mês, por mês de lançamento • tracejada = média do período</p>
-          </div>
-          <div class="icon-box"><span class="material-symbols-outlined">schedule</span></div>
-        </div>
-        <div class="kpi">
-          <span class="kpi__value" id="tempo-valor">—</span>
-          <span class="kpi__unit">h por título por mês (média do período)</span>
-          <span class="delta" id="tempo-delta"></span>
-        </div>
-        <svg class="chart" id="chart-time" viewBox="0 0 320 170" role="img"
-          aria-label="Média de horas assistidas por título, por mês de lançamento"></svg>
-      </section>
-
-      <section class="card">
-        <div class="card__head">
-          <div>
             <h2 class="card__title">Gênero Mais Assistido</h2>
             <p class="card__sub">Participação nas horas por mês de lançamento (%)</p>
           </div>
@@ -187,12 +185,6 @@
     </div>
 
     <section class="kpis" aria-label="Indicadores principais">
-      <div class="kpi-card kpis__wide">
-        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">schedule</span>Horas por mês
-          (catálogo)</span>
-        <span class="kpi-card__value" id="kpi-duracao">—</span>
-        <span class="kpi-card__note" id="kpi-duracao-nota"></span>
-      </div>
       <div class="kpi-card kpi-card--accent">
         <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">local_fire_department</span>Em
           alta</span>
@@ -389,7 +381,7 @@
       const fmt = opcoes.fmt;
       const sufixo = opcoes.sufixo || "";
       const largura = Math.max(280, Math.round(svg.getBoundingClientRect().width));
-      const altura = largura > 600 ? 260 : 170;
+      const altura = largura > 600 ? 210 : 170;
       svg.setAttribute("viewBox", `0 0 ${largura} ${altura}`);
 
       if (!rotulos.length || !series.length) {
@@ -437,7 +429,7 @@
           const x = esquerda + grupo * (indice + 0.5) - larguraBarra / 2;
           const topoBarra = y(valor);
           const cor = cores[indice % cores.length];
-          markup += `<rect x="${x}" y="${topoBarra}" width="${larguraBarra}" height="${Math.max(base - topoBarra, 0)}" rx="2" fill="${cor}"><title>${escaparMarkup(rotulos[indice])}: ${escaparMarkup(fmt(valor))}${sufixo}</title></rect>`;
+          markup += `<rect x="${x}" y="${topoBarra}" width="${larguraBarra}" height="${Math.max(base - topoBarra, 0)}" rx="2" fill="${cor}"><title>${escaparMarkup(rotulos[indice])}: ${escaparMarkup(fmt(valor))}${sufixo}${serie.detalhes && serie.detalhes[indice] ? ` • ${escaparMarkup(serie.detalhes[indice])}` : ""}</title></rect>`;
         });
       } else {
         series.forEach((serie, numeroSerie) => {
@@ -448,7 +440,9 @@
           }
           markup += `<polyline class="line" stroke="${serie.cor}" points="${pontos.join(" ")}"/>`;
           serie.valores.forEach((valor, indice) => {
-            markup += `<circle cx="${xLinha(indice)}" cy="${y(valor)}" r="3.5" fill="${serie.cor}"><title>${escaparMarkup(serie.nome)} • ${escaparMarkup(rotulos[indice])}: ${escaparMarkup(fmt(valor))}${sufixo}</title></circle>`;
+            const dica = `${escaparMarkup(serie.nome)} • ${escaparMarkup(rotulos[indice])}: ${escaparMarkup(fmt(valor))}${sufixo}${serie.detalhes && serie.detalhes[indice] ? ` • ${escaparMarkup(serie.detalhes[indice])}` : ""}`;
+            markup += `<circle cx="${xLinha(indice)}" cy="${y(valor)}" r="3.5" fill="${serie.cor}"/>`;
+            markup += `<circle cx="${xLinha(indice)}" cy="${y(valor)}" r="10" fill="transparent"><title>${dica}</title></circle>`;
           });
         });
       }
@@ -470,25 +464,16 @@
       const { meses, generosSerie, resumo } = dadosDashboard;
       const rotulosMeses = meses.map((m) => rotuloMes(m.mes));
 
-      desenharGrafico(
-        "chart-time",
-        rotulosMeses,
-        [{ nome: "Média por título", valores: meses.map((m) => porMes(m.mediaHoras) || 0), cor: PALETA[0] }],
-        tipoGrafico,
-        {
-          fmt: formatarHoras,
-          sufixo: " h/mês",
-          media: porMes(resumo.mediaHorasPeriodo),
-          area: true,
-          coresBarra: meses.map(() => PALETA[0]),
-        }
-      );
-
       if (tipoGrafico === "barras") {
         desenharGrafico(
           "chart-genre",
           generosSerie.map((g) => g.nome),
-          [{ nome: "Participação", valores: generosSerie.map((g) => g.participacao), cor: PALETA[0] }],
+          [{
+            nome: "Participação",
+            valores: generosSerie.map((g) => g.participacao),
+            detalhes: generosSerie.map((g) => `${formatarHoras(g.horas)} h no período`),
+            cor: PALETA[0],
+          }],
           "barras",
           {
             fmt: (v) => formatarPct(v, 0),
@@ -500,7 +485,12 @@
         desenharGrafico(
           "chart-genre",
           rotulosMeses,
-          generosSerie.map((g, i) => ({ nome: g.nome, valores: g.valores, cor: PALETA[i % PALETA.length] })),
+          generosSerie.map((g, i) => ({
+            nome: g.nome,
+            valores: g.valores,
+            detalhes: g.horasPorMes.map((h, m) => `${formatarHoras(h)} h de ${formatarHoras((dadosDashboard.totaisMeses || [])[m])} h no mês`),
+            cor: PALETA[i % PALETA.length],
+          })),
           "linhas",
           { fmt: (v) => formatarPct(v, 0), media: null }
         );
@@ -520,18 +510,11 @@
         ? `Títulos lançados de ${rotuloMesLongo(resumo.mesInicial)} a ${rotuloMesLongo(resumo.mesFinal)} • ${formatarNumero(resumo.totalTitulosPeriodo)} títulos • Dados do catálogo`
         : "Sem títulos com data de lançamento no catálogo.";
 
-      // Card 1 — média de horas por título
-      $("tempo-valor").textContent = formatarHoras(porMes(resumo.mediaHorasPeriodo));
-      $("tempo-delta").textContent = `${formatarHoras(porMes(resumo.horasPeriodo))} h/mês no total`;
-
       // Card 2 — gênero mais assistido
       $("genero-nome").textContent = destaque ? destaque.nome : "—";
       $("genero-pct").textContent = destaque ? `${formatarPct(destaque.participacao, 1)} das horas` : "Sem horas registradas";
 
       // KPIs
-      $("kpi-duracao").innerHTML = `${escaparMarkup(formatarHoras(porMes(resumo.totalHorasAssistidas)))}<small>h por mês</small>`;
-      $("kpi-duracao-nota").textContent = `${formatarNumero(resumo.totalTitulos)} títulos • média de ${formatarHoras(porMes(resumo.mediaHoras))} h por título por mês`;
-
       $("kpi-alta").textContent = destaque ? destaque.nome : "—";
       $("kpi-alta-nota").textContent = destaque
         ? `${formatarPct(destaque.participacao, 1)} das horas no período`
@@ -584,14 +567,10 @@
     function renderizarErro(erro) {
       console.error("Erro ao carregar a dashboard:", erro);
       $("periodo").textContent = "Não foi possível carregar os dados do catálogo.";
-      $("kpi-duracao").textContent = "—";
-      $("kpi-duracao-nota").textContent = "Falha ao carregar os dados";
       $("kpi-alta").textContent = "—";
       $("kpi-alta-nota").textContent = "Falha ao carregar os dados";
       $("kpi-cresceu").textContent = "—";
       $("kpi-cresceu-nota").textContent = "Falha ao carregar os dados";
-      $("tempo-valor").textContent = "—";
-      $("tempo-delta").textContent = "";
       $("genero-nome").textContent = "—";
       $("genero-pct").textContent = "—";
       $("reco-genero").textContent = "—";
@@ -604,7 +583,6 @@
       $("reco-meter").style.width = "0%";
       renderizarRanking("rank-melhores", [], 0, "up");
       renderizarRanking("rank-piores", [], 0, "down");
-      $("chart-time").innerHTML = `<text x="50%" y="50%" text-anchor="middle">Falha ao carregar os dados</text>`;
       $("chart-genre").innerHTML = `<text x="50%" y="50%" text-anchor="middle">Falha ao carregar os dados</text>`;
       $("legend-genre").replaceChildren();
     }
