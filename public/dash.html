@@ -154,14 +154,14 @@
       <section class="card">
         <div class="card__head">
           <div>
-            <h2 class="card__title">Média de Horas por Título</h2>
-            <p class="card__sub">Por mês de lançamento • linha tracejada = média do período</p>
+            <h2 class="card__title">Horas por Título (média mensal)</h2>
+            <p class="card__sub">Horas por mês, por mês de lançamento • tracejada = média do período</p>
           </div>
           <div class="icon-box"><span class="material-symbols-outlined">schedule</span></div>
         </div>
         <div class="kpi">
           <span class="kpi__value" id="tempo-valor">—</span>
-          <span class="kpi__unit">h por título (média do período)</span>
+          <span class="kpi__unit">h por título por mês (média do período)</span>
           <span class="delta" id="tempo-delta"></span>
         </div>
         <svg class="chart" id="chart-time" viewBox="0 0 320 170" role="img"
@@ -188,7 +188,7 @@
 
     <section class="kpis" aria-label="Indicadores principais">
       <div class="kpi-card kpis__wide">
-        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">schedule</span>Média por título
+        <span class="kpi-card__label label-sm"><span class="material-symbols-outlined">schedule</span>Horas por mês
           (catálogo)</span>
         <span class="kpi-card__value" id="kpi-duracao">—</span>
         <span class="kpi-card__note" id="kpi-duracao-nota"></span>
@@ -271,6 +271,9 @@
     const $ = (id) => document.getElementById(id);
     const PALETA = ["#ff2e4d", "#f5c66b", "#b9c8de", "#7bd3a8", "#a78bfa", "#5eb5ff"];
     const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    // Período coberto pelo relatório (horas totais do semestre). Se não for 6 meses, altere aqui.
+    const MESES_RELATORIO = 6;
+    const porMes = (valor) => (valor === null || valor === undefined ? null : Number(valor) / MESES_RELATORIO);
     let dadosDashboard = null;
     let tipoGrafico = "linhas";
 
@@ -349,7 +352,7 @@
 
         const detalhe = document.createElement("small");
         detalhe.className = classe;
-        detalhe.textContent = `${formatarNumero(genero.quantidadeTitulos)} títulos • média ${formatarHoras(genero.mediaHoras)} h`;
+        detalhe.textContent = `${formatarNumero(genero.quantidadeTitulos)} títulos • média ${formatarHoras(porMes(genero.mediaHoras))} h/mês`;
         meta.appendChild(detalhe);
 
         const barra = document.createElement("span");
@@ -470,12 +473,12 @@
       desenharGrafico(
         "chart-time",
         rotulosMeses,
-        [{ nome: "Média por título", valores: meses.map((m) => m.mediaHoras || 0), cor: PALETA[0] }],
+        [{ nome: "Média por título", valores: meses.map((m) => porMes(m.mediaHoras) || 0), cor: PALETA[0] }],
         tipoGrafico,
         {
           fmt: formatarHoras,
-          sufixo: " h",
-          media: resumo.mediaHorasPeriodo,
+          sufixo: " h/mês",
+          media: porMes(resumo.mediaHorasPeriodo),
           area: true,
           coresBarra: meses.map(() => PALETA[0]),
         }
@@ -518,16 +521,16 @@
         : "Sem títulos com data de lançamento no catálogo.";
 
       // Card 1 — média de horas por título
-      $("tempo-valor").textContent = formatarHoras(resumo.mediaHorasPeriodo);
-      $("tempo-delta").textContent = `${formatarHoras(resumo.horasPeriodo)} h no período`;
+      $("tempo-valor").textContent = formatarHoras(porMes(resumo.mediaHorasPeriodo));
+      $("tempo-delta").textContent = `${formatarHoras(porMes(resumo.horasPeriodo))} h/mês no total`;
 
       // Card 2 — gênero mais assistido
       $("genero-nome").textContent = destaque ? destaque.nome : "—";
       $("genero-pct").textContent = destaque ? `${formatarPct(destaque.participacao, 1)} das horas` : "Sem horas registradas";
 
       // KPIs
-      $("kpi-duracao").innerHTML = `${escaparMarkup(formatarHoras(resumo.mediaHoras))}<small>h</small>`;
-      $("kpi-duracao-nota").textContent = `${formatarNumero(resumo.totalTitulos)} títulos no catálogo • ${formatarHoras(resumo.totalHorasAssistidas)} h no total`;
+      $("kpi-duracao").innerHTML = `${escaparMarkup(formatarHoras(porMes(resumo.totalHorasAssistidas)))}<small>h por mês</small>`;
+      $("kpi-duracao-nota").textContent = `${formatarNumero(resumo.totalTitulos)} títulos • média de ${formatarHoras(porMes(resumo.mediaHoras))} h por título por mês`;
 
       $("kpi-alta").textContent = destaque ? destaque.nome : "—";
       $("kpi-alta-nota").textContent = destaque
@@ -553,9 +556,9 @@
       $("reco-genero").textContent = destaque ? destaque.nome : "—";
       $("reco-gen-nome").textContent = destaque ? formatarPct(destaque.participacao, 1) : "—";
       $("reco-gen-nota").textContent = destaque ? "das horas no período" : "Sem dados";
-      $("reco-dur").textContent = destaque ? `${formatarHoras(destaque.mediaHoras)} h` : "—";
+      $("reco-dur").textContent = destaque ? `${formatarHoras(porMes(destaque.mediaHoras))} h/mês` : "—";
       $("reco-dur-nota").textContent = destaque
-        ? `média geral do período: ${formatarHoras(resumo.mediaHorasPeriodo)} h`
+        ? `média geral do período: ${formatarHoras(porMes(resumo.mediaHorasPeriodo))} h/mês`
         : "";
 
       if (destaque && temPeriodo) {
