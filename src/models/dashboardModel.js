@@ -1,7 +1,42 @@
 var database = require("../database/config");
 
-// Gêneros que você não quer ver no gráfico/ranking (ex.: ["Short", "Talk-Show"]).
+// Gêneros que você não quer ver no gráfico/ranking. Use o nome ORIGINAL, em inglês (ex.: ["Short", "Talk-Show"]).
 var IGNORAR_GENEROS = [];
+// Tradução dos gêneros (os nomes na planilha estão em inglês). Gênero que não estiver aqui aparece como veio.
+var TRADUCAO_GENEROS = {
+  "Action": "Ação",
+  "Adventure": "Aventura",
+  "Animation": "Animação",
+  "Biography": "Biografia",
+  "Comedy": "Comédia",
+  "Crime": "Crime",
+  "Documentary": "Documentário",
+  "Drama": "Drama",
+  "Family": "Família",
+  "Fantasy": "Fantasia",
+  "Film-Noir": "Film Noir",
+  "Game-Show": "Game Show",
+  "History": "História",
+  "Horror": "Terror",
+  "Music": "Música",
+  "Musical": "Musical",
+  "Mystery": "Mistério",
+  "News": "Notícias",
+  "Reality-TV": "Reality Show",
+  "Romance": "Romance",
+  "Sci-Fi": "Ficção Científica",
+  "Short": "Curta-metragem",
+  "Sport": "Esporte",
+  "Talk-Show": "Talk Show",
+  "Thriller": "Suspense",
+  "War": "Guerra",
+  "Western": "Faroeste",
+};
+
+function traduzirGenero(nome) {
+  return TRADUCAO_GENEROS[nome] || nome;
+}
+
 // Um gênero só entra no ranking se tiver pelo menos esta quantidade de títulos.
 var MIN_TITULOS_RANKING = 5;
 // Quantos gêneros aparecem no gráfico de linhas.
@@ -41,6 +76,7 @@ function calcularGeneros(linhas, listaMeses) {
       .filter(function (g) {
         return g && IGNORAR_GENEROS.indexOf(g) === -1;
       })
+      .map(traduzirGenero)
       .filter(function (g, i, lista) {
         return lista.indexOf(g) === i;
       });
