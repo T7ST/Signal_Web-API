@@ -1,5 +1,21 @@
 var database = require("../database/config");
 
+// Gêneros que você não quer ver no gráfico/ranking (ex.: ["Short", "Talk-Show"]).
+var IGNORAR_GENEROS = [];
+// Um gênero só entra no ranking se tiver pelo menos esta quantidade de títulos.
+var MIN_TITULOS_RANKING = 5;
+// Quantos gêneros aparecem no gráfico de linhas.
+var QTD_GENEROS_GRAFICO = 6;
+
+// Janela = últimos 6 meses de lançamento (a partir da data de lançamento mais recente da tabela).
+var FILTRO_JANELA = `
+  dataLancamento IS NOT NULL
+  AND dataLancamento >= DATE_FORMAT(
+    DATE_SUB((SELECT MAX(d2.dataLancamento) FROM dados_tratados d2), INTERVAL 5 MONTH),
+    '%Y-%m-01'
+  )
+`;
+
 function numeroOuNulo(valor) {
   if (valor === null || valor === undefined) {
     return null;
@@ -13,109 +29,201 @@ function numeroOuNulo(valor) {
   return numero;
 }
 
-function mapearTitulo(titulo) {
-  return {
-    titulo: titulo.titulo,
-    horasAssistidas: numeroOuNulo(titulo.horasAssistidas),
-    nota: numeroOuNulo(titulo.nota),
-    avaliacoes: numeroOuNulo(titulo.avaliacoes),
-  };
+function calcularGeneros(linhas, listaMeses) {
+  var porGenero = {};
+
+  linhas.forEach(function (linha) {
+    var generos = String(linha.generos)
+      .split(",")
+      .map(function (g) {
+        return g.trim();
+      })
+      .filter(function (g) {
+        return g && IGNORAR_GENEROS.indexOf(g) === -1;
+      })
+      .filter(function (g, i, lista) {
+        return lista.indexOf(g) === i;
+      });
+
+    if (!generos.length) {
+      return;
+    }
+
+    var horas = Number(linha.horasAssistidas);
+    if (!Number.isFinite(horas)) {
+      return;
+    }
+
+    // As horas do título são divididas igualmente entre os gêneros dele.
+    var parte = horas / generos.length;
+
+    generos.forEach(function (nome) {
+      if (!porGenero[nome]) {
+        porGenero[nome] = { nome: nome, horas: 0, horasCheias: 0, titulos: 0, porMes: {} };
+      }
+      var item = porGenero[nome];
+      item.horas += parte;
+      item.horasCheias += horas;
+      item.titulos += 1;
+      item.porMes[linha.mes] = (item.porMes[linha.mes] || 0) + parte;
+    });
+  });
+
+  var todos = Object.keys(porGenero).map(function (nome) {
+    return porGenero[nome];
+  });
+
+  var totalHoras = todos.reduce(function (soma, g) {
+    return soma + g.horas;
+  }, 0);
+
+  var totalPorMes = {};
+  listaMeses.forEach(function (mes) {
+    totalPorMes[mes] = todos.reduce(function (soma, g) {
+      return soma + (g.porMes[mes] || 0);
+    }, 0);
+  });
+
+  function participacaoNoMes(genero, mes) {
+    return totalPorMes[mes] > 0 ? ((genero.porMes[mes] || 0) / totalPorMes[mes]) * 100 : 0;
+  }
+
+  todos.sort(function (a, b) {
+    return b.horas - a.horas || a.nome.localeCompare(b.nome);
+  });
+
+  var elegiveis = todos.filter(function (g) {
+    return g.titulos >= MIN_TITULOS_RANKING;
+  });
+  if (elegiveis.length < 4) {
+    elegiveis = todos;
+  }
+
+  var ranking = elegiveis.map(function (g) {
+    return {
+      nome: g.nome,
+      horasAssistidas: g.horas,
+      participacao: totalHoras > 0 ? (g.horas / totalHoras) * 100 : 0,
+      quantidadeTitulos: g.titulos,
+      mediaHoras: g.titulos > 0 ? g.horasCheias / g.titulos : null,
+    };
+  });
+
+  var serie = elegiveis.slice(0, QTD_GENEROS_GRAFICO).map(function (g) {
+    return {
+      nome: g.nome,
+      participacao: totalHoras > 0 ? (g.horas / totalHoras) * 100 : 0,
+      valores: listaMeses.map(function (mes) {
+        return participacaoNoMes(g, mes);
+      }),
+    };
+  });
+
+  var crescimento = null;
+  if (listaMeses.length >= 2) {
+    var primeiro = listaMeses[0];
+    var ultimo = listaMeses[listaMeses.length - 1];
+    elegiveis.forEach(function (g) {
+      var de = participacaoNoMes(g, primeiro);
+      var para = participacaoNoMes(g, ultimo);
+      var delta = para - de;
+      if (!crescimento || delta > crescimento.variacaoPontos) {
+        crescimento = {
+          nome: g.nome,
+          variacaoPontos: delta,
+          de: de,
+          para: para,
+          mesInicial: primeiro,
+          mesFinal: ultimo,
+        };
+      }
+    });
+  }
+
+  return { ranking: ranking, serie: serie, crescimento: crescimento };
 }
 
 function buscarDados() {
   var consultaResumo = `
     SELECT
-      COUNT(DISTINCT NULLIF(TRIM(titulo), '')) AS totalTitulos,
+      COUNT(*) AS totalTitulos,
       COALESCE(SUM(horasAssistidas), 0) AS totalHorasAssistidas,
-      COALESCE(SUM(avaliacoes), 0) AS totalAvaliacoes,
-      AVG(nota) AS mediaNota
+      AVG(horasAssistidas) AS mediaHoras
     FROM dados_tratados
-    WHERE titulo IS NOT NULL AND TRIM(titulo) <> '';
+    WHERE titulo IS NOT NULL AND TRIM(titulo) <> '' AND horasAssistidas IS NOT NULL;
   `;
 
-  var consultaTitulosMaisAssistidos = `
+  var consultaMeses = `
     SELECT
-      TRIM(titulo) AS titulo,
+      DATE_FORMAT(dataLancamento, '%Y-%m') AS mes,
       COALESCE(SUM(horasAssistidas), 0) AS horasAssistidas,
-      AVG(nota) AS nota,
-      COALESCE(SUM(avaliacoes), 0) AS avaliacoes
+      AVG(horasAssistidas) AS mediaHoras,
+      COUNT(*) AS quantidadeTitulos
     FROM dados_tratados
-    WHERE titulo IS NOT NULL AND TRIM(titulo) <> ''
-    GROUP BY TRIM(titulo)
-    ORDER BY horasAssistidas DESC, titulo ASC
-    LIMIT 6;
+    WHERE ${FILTRO_JANELA}
+      AND horasAssistidas IS NOT NULL
+    GROUP BY DATE_FORMAT(dataLancamento, '%Y-%m')
+    ORDER BY mes ASC;
   `;
 
-  var consultaTitulosMenosAssistidos = `
+  var consultaLinhasGeneros = `
     SELECT
-      TRIM(titulo) AS titulo,
-      COALESCE(SUM(horasAssistidas), 0) AS horasAssistidas,
-      AVG(nota) AS nota,
-      COALESCE(SUM(avaliacoes), 0) AS avaliacoes
+      DATE_FORMAT(dataLancamento, '%Y-%m') AS mes,
+      horasAssistidas,
+      generos
     FROM dados_tratados
-    WHERE titulo IS NOT NULL AND TRIM(titulo) <> ''
-    GROUP BY TRIM(titulo)
-    ORDER BY horasAssistidas ASC, titulo ASC
-    LIMIT 3;
-  `;
-
-  var consultaTituloMaisBemAvaliado = `
-    SELECT
-      TRIM(titulo) AS titulo,
-      COALESCE(SUM(horasAssistidas), 0) AS horasAssistidas,
-      AVG(nota) AS nota,
-      COALESCE(SUM(avaliacoes), 0) AS avaliacoes
-    FROM dados_tratados
-    WHERE titulo IS NOT NULL AND TRIM(titulo) <> '' AND nota IS NOT NULL
-    GROUP BY TRIM(titulo)
-    ORDER BY nota DESC, avaliacoes DESC, titulo ASC
-    LIMIT 1;
-  `;
-
-  var consultaGeneros = `
-    SELECT
-      generos,
-      COALESCE(SUM(horasAssistidas), 0) AS horasAssistidas,
-      COUNT(DISTINCT NULLIF(TRIM(titulo), '')) AS quantidadeTitulos
-    FROM dados_tratados
-    WHERE titulo IS NOT NULL AND TRIM(titulo) <> ''
-      AND generos IS NOT NULL AND TRIM(generos) <> ''
-    GROUP BY generos
-    ORDER BY horasAssistidas DESC, generos ASC
-    LIMIT 6;
+    WHERE ${FILTRO_JANELA}
+      AND horasAssistidas IS NOT NULL
+      AND generos IS NOT NULL AND TRIM(generos) <> '';
   `;
 
   return Promise.all([
     database.executar(consultaResumo),
-    database.executar(consultaTitulosMaisAssistidos),
-    database.executar(consultaTitulosMenosAssistidos),
-    database.executar(consultaTituloMaisBemAvaliado),
-    database.executar(consultaGeneros),
+    database.executar(consultaMeses),
+    database.executar(consultaLinhasGeneros),
   ]).then(function (resultados) {
     var resumo = resultados[0][0];
     if (!resumo) {
       throw new Error("A consulta do resumo da dashboard não retornou resultado.");
     }
 
+    var meses = resultados[1].map(function (m) {
+      return {
+        mes: m.mes,
+        horasAssistidas: numeroOuNulo(m.horasAssistidas),
+        mediaHoras: numeroOuNulo(m.mediaHoras),
+        quantidadeTitulos: numeroOuNulo(m.quantidadeTitulos),
+      };
+    });
+
+    var listaMeses = meses.map(function (m) {
+      return m.mes;
+    });
+
+    var generos = calcularGeneros(resultados[2], listaMeses);
+
+    var horasPeriodo = meses.reduce(function (soma, m) {
+      return soma + (m.horasAssistidas || 0);
+    }, 0);
+    var titulosPeriodo = meses.reduce(function (soma, m) {
+      return soma + (m.quantidadeTitulos || 0);
+    }, 0);
+
     return {
       resumo: {
         totalTitulos: numeroOuNulo(resumo.totalTitulos),
         totalHorasAssistidas: numeroOuNulo(resumo.totalHorasAssistidas),
-        totalAvaliacoes: numeroOuNulo(resumo.totalAvaliacoes),
-        mediaNota: numeroOuNulo(resumo.mediaNota),
+        mediaHoras: numeroOuNulo(resumo.mediaHoras),
+        totalTitulosPeriodo: titulosPeriodo,
+        horasPeriodo: horasPeriodo,
+        mediaHorasPeriodo: titulosPeriodo > 0 ? horasPeriodo / titulosPeriodo : null,
+        mesInicial: listaMeses.length ? listaMeses[0] : null,
+        mesFinal: listaMeses.length ? listaMeses[listaMeses.length - 1] : null,
       },
-      titulosMaisAssistidos: resultados[1].map(mapearTitulo),
-      titulosMenosAssistidos: resultados[2].map(mapearTitulo),
-      tituloMaisBemAvaliado: resultados[3].length
-        ? mapearTitulo(resultados[3][0])
-        : null,
-      generos: resultados[4].map(function (genero) {
-        return {
-          nome: genero.generos,
-          horasAssistidas: numeroOuNulo(genero.horasAssistidas),
-          quantidadeTitulos: numeroOuNulo(genero.quantidadeTitulos),
-        };
-      }),
+      meses: meses,
+      generosSerie: generos.serie,
+      rankingGeneros: generos.ranking,
+      crescimento: generos.crescimento,
     };
   });
 }
