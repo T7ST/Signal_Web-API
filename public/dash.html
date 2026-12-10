@@ -234,18 +234,13 @@
           <small id="reco-gen-nota"></small>
         </div>
         <div class="reco__box">
-          <span class="label-sm">Média por título</span>
+          <span class="label-sm">Média do gênero</span>
           <strong id="reco-dur">—</strong>
-          <small id="reco-dur-nota"></small>
+          <small>por título, por mês</small>
         </div>
       </div>
 
       <p class="reco__text" id="reco-texto"></p>
-
-      <div class="meter">
-        <div class="meter__row label-sm"><span>Participação nas horas</span><span id="reco-confianca">—</span></div>
-        <div class="meter__bar"><span id="reco-meter"></span></div>
-      </div>
     </section>
   </main>
 
@@ -540,9 +535,6 @@
       $("reco-gen-nome").textContent = destaque ? formatarPct(destaque.participacao, 1) : "—";
       $("reco-gen-nota").textContent = destaque ? "das horas no período" : "Sem dados";
       $("reco-dur").textContent = destaque ? `${formatarHoras(porMes(destaque.mediaHoras))} h/mês` : "—";
-      $("reco-dur-nota").textContent = destaque
-        ? `média geral do período: ${formatarHoras(porMes(resumo.mediaHorasPeriodo))} h/mês`
-        : "";
 
       if (destaque && temPeriodo) {
         let texto = `${destaque.nome} concentra ${formatarPct(destaque.participacao, 1)} das horas dos títulos lançados entre ${rotuloMesLongo(resumo.mesInicial)} e ${rotuloMesLongo(resumo.mesFinal)}`;
@@ -555,11 +547,6 @@
       } else {
         $("reco-texto").textContent = "";
       }
-
-      $("reco-confianca").textContent = destaque ? formatarPct(destaque.participacao, 1) : "—";
-      $("reco-meter").style.width = destaque
-        ? `${Math.max(0, Math.min(destaque.participacao, 100))}%`
-        : "0%";
 
       renderizarGraficos();
     }
@@ -577,10 +564,7 @@
       $("reco-gen-nome").textContent = "—";
       $("reco-gen-nota").textContent = "";
       $("reco-dur").textContent = "—";
-      $("reco-dur-nota").textContent = "";
       $("reco-texto").textContent = "";
-      $("reco-confianca").textContent = "—";
-      $("reco-meter").style.width = "0%";
       renderizarRanking("rank-melhores", [], 0, "up");
       renderizarRanking("rank-piores", [], 0, "down");
       $("chart-genre").innerHTML = `<text x="50%" y="50%" text-anchor="middle">Falha ao carregar os dados</text>`;
